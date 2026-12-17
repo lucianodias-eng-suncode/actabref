@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        browser: [chromium, firefox, webkit]
+    runs-on: ${{ matrix.os }}
+    env:
+      BROWSER: ${{ matrix.browser }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: The committed build matches the sources
+        run: python tools/build.py && git diff --exit-code -- public
+      - run: python -m unittest discover -s tests -t .
+
+  download:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish a zip named after the repository
+        run: |
+          git archive --format=zip --prefix="$NAME/" -o "$NAME.zip" HEAD
+          gh release delete download --yes --cleanup-tag || true
+          gh release create download "$NAME.zip" --target "$GITHUB_SHA" --latest \
+            --title "Download" --notes "Full copy of the main branch, rebuilt after every green CI run."

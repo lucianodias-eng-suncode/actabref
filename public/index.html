@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- @owner L.G.D. | @contact contact@digitalprojects.dev | @site https://www.digitalprojects.dev/ | @rights Copyright (c) 2026 L.G.D. / SUN CODE .dev Solutions. MIT License. | SPDX-License-Identifier: MIT | @provenance LGD-SUNCODE-2026-824AC4B4FE898B5AC6AA -->
+<html lang="fr" dir="ltr" data-app="actabref">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types app">
+<title>Actabref | Deterministic executive briefing</title>
+<meta name="description" content="Synthèse exécutive dans le navigateur, sans envoi de texte. Turns notes into decisions, actions and risks on your device.">
+<meta name="author" content="L.G.D. | SUN CODE .dev Solutions">
+<meta name="copyright" content="Copyright (c) 2026 L.G.D. / SUN CODE .dev Solutions. MIT License.">
+<meta name="dcterms.rightsHolder" content="L.G.D. | SUN CODE .dev Solutions">
+<meta name="dcterms.creator" content="L.G.D.">
+<meta name="dc.identifier" content="LGD-SUNCODE-2026-824AC4B4FE898B5AC6AA">
+<meta name="provenance-contact" content="contact@digitalprojects.dev">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#134e4a">
+<meta property="og:title" content="Actabref | Deterministic executive briefing">
+<meta property="og:description" content="Synthèse exécutive dans le navigateur, sans envoi de texte. Turns notes into decisions, actions and risks on your device.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Actabref">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="./app.css">
+<script src="./i18n.js" defer></script>
+<script src="./engine.js" defer></script>
+<script src="./core.js"></script>
+<script src="./app.js" defer></script>
+<script src="./vendor/alpine-csp-3.17.6.min.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased" x-data="app">
+<noscript><p class="p-4 text-center font-semibold">Activez JavaScript pour utiliser cet outil. · Enable JavaScript to use this tool.</p></noscript>
+<header class="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
+    <p class="flex items-center gap-2 font-bold"><img src="./icons/icon.svg" alt="" width="32" height="32">Actabref</p>
+    <div class="flex items-center gap-2">
+      <label class="sr-only" for="lang" x-text="t('language')">Langue</label>
+      <select id="lang" class="field w-auto" x-model="lang" x-on:change="setLang">
+        <option value="fr">Français</option><option value="en">English</option><option value="lb">Lëtzebuergesch</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="es">Español</option>
+      </select>
+      <button type="button" class="btn-soft" x-on:click="installApp" x-text="t('install')">Installer l’app</button>
+    </div>
+  </div>
+  <p x-cloak x-show="showHelp" class="mx-auto max-w-6xl px-4 pb-3 text-sm text-slate-700" x-text="t('installHelp')" role="status"></p>
+</header>
+<main class="mx-auto w-full max-w-6xl space-y-6 px-4 py-6">
+  <section class="no-print rounded-3xl bg-gradient-to-br from-teal-900 to-slate-900 p-6 text-white sm:p-10">
+    <p class="text-xs font-semibold uppercase tracking-widest text-teal-300" x-text="t('tagline')">Synthèse exécutive déterministe</p>
+    <h1 class="mt-2 text-2xl font-extrabold sm:text-4xl" x-text="t('title')">Transformez vos notes en plan d’action</h1>
+    <p class="mt-3 max-w-2xl text-teal-50" x-text="t('intro')">Résumé, décisions, actions, risques et questions, extraits sur votre appareil. Le texte n’est ni envoyé ni enregistré.</p>
+  </section>
+  <div class="grid items-start gap-6 lg:grid-cols-2">
+    <section class="card no-print" aria-labelledby="h-input">
+      <div class="flex items-center justify-between gap-2"><h2 id="h-input" class="text-lg font-bold" x-text="t('input')">Texte source</h2><button type="button" id="sample" class="btn-soft" x-on:click="sample" x-text="t('sample')">Charger un exemple</button></div>
+      <label class="sr-only" for="raw" x-text="t('input')">Texte source</label>
+      <textarea id="raw" rows="12" maxlength="100000" class="field mt-3" x-model="raw" :placeholder="t('placeholder')" placeholder="Collez un compte rendu, un e-mail ou des notes…"></textarea>
+      <label class="mt-2 flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" class="h-5 w-5" x-model="redact"><span x-text="t('redact')">Masquer e-mails, IBAN et téléphones</span></label>
+      <div class="mt-2 flex gap-2"><button type="button" id="generate" class="btn-main flex-1" x-on:click="generate" x-text="t('generate')">Générer le brief</button><button type="button" class="btn-soft" x-on:click="clear" x-text="t('clear')">Effacer</button></div>
+      <p class="mt-3 text-xs text-slate-600" x-text="t('limits')">Analyse par règles, sans modèle d’IA. Des éléments peuvent manquer ou être mal classés : relisez toujours.</p>
+    </section>
+    <section class="card" aria-labelledby="h-output" aria-live="polite">
+      <h2 id="h-output" class="text-lg font-bold" x-text="t('output')">Brief exécutif</h2>
+      <p x-show="!brief" class="py-8 text-center text-sm text-slate-600" x-text="t('empty')">Collez un texte puis générez le brief.</p>
+      <template x-if="brief">
+        <div class="mt-3 space-y-4">
+          <div class="rounded-xl border border-teal-200 bg-teal-50 p-4" id="summary"><h3 class="text-xs font-bold uppercase text-teal-900" x-text="t('summary')"></h3>
+            <ul class="mt-1 list-disc pl-5 text-sm"><template x-for="(s, n) in brief.summary" :key="n"><li x-text="s"></li></template></ul></div>
+          <template x-for="s in sections" :key="s.key">
+            <div :id="s.key"><h3 class="text-xs font-bold uppercase text-slate-600" x-text="s.title"></h3>
+              <ul class="mt-2 space-y-2"><template x-for="i in s.items" :key="i.id"><li class="rounded-xl border-l-4 bg-slate-50 p-3" :class="tone(i)"><p class="text-sm" x-text="i.text"></p><p class="mt-1 text-xs text-slate-600" x-text="meta(i)"></p></li></template></ul></div>
+          </template>
+          <div class="no-print grid grid-cols-2 gap-2">
+            <button type="button" class="btn-soft" x-on:click="copy" x-text="t(copied ? 'copied' : 'copy')"></button>
+            <button type="button" id="md" class="btn-soft" x-on:click="saveMd" x-text="t('md')"></button>
+            <button type="button" id="csv" class="btn-soft" x-on:click="saveCsv" x-text="t('csv')"></button>
+            <button type="button" class="btn-soft" x-on:click="printBrief" x-text="t('print')"></button>
+          </div>
+        </div>
+      </template>
+    </section>
+  </div>
+</main>
+<footer class="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-600">
+  <p x-text="t('purpose')">Projet technologique et didactique, gratuit, au bénéfice du public. Ouvert au dialogue et au règlement à l’amiable.</p>
+  <p><a class="underline" href="./legal" x-text="t('privacy')">Confidentialité et mentions légales</a> · © 2026 L.G.D. / SUN CODE .dev Solutions · <a class="underline" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a></p>
+</footer>
+</body>
+</html>
