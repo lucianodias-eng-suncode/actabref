@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (17 December 2026)
+
+- New dark, purple-free interface on desktop and mobile with result tabs and new icon.
+- Changing a masking option updates the result at once; manual corrections are kept.
+- Confirmation before clearing text or discarding corrections.
+- Owners without leading article, more decision and action phrasings, dd/mm dates.
+- Priority and localised headers in Markdown and CSV exports.
+- Printing shows every section with the product name and date.
+- Sample and wording fixes; legal and 404 pages in seven languages.
+
 ## 1.1.0 (17 December 2026)
 
 - Tax numbers of individuals and companies are masked (labelled values of any length, distinctive shapes, Portuguese NIF); see docs/tax-ids.md.

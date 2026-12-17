@@ -12,12 +12,12 @@
   ];
   var RULES = {
     risk: lex("risks?|at risk|blocker|blocked|delays?|delayed|concerns?|issue|risques?|retard|bloqué|bloquant|risiken|risiko|verzögerung|blockiert|verspéidung|blockéiert|riscos?|atraso|bloqueado|rischio|rischi|ritardo|bloccato|riesgos?|retraso"),
-    decision: lex("decided|agreed|approved|rejected|décidé|décide|approuvé|convenu|validé|rejeté|beschlossen|entschieden|genehmigt|vereinbart|abgelehnt|decidéiert|zougestëmmt|ofgeleent|decidiu|decidido|aprovad[oa]|acordad[oa]|rejeitad[oa]|deciso|approvat[oa]|concordat[oa]|respint[oa]|decidió|aprobad[oa]|acordó|rechazad[oa]"),
-    action: lex("will|must|shall|needs? to|has to|follow up|to do|doit|doivent|devra|à faire|muss|müssen|wird|soll|sollen|mussen|wäert|deve|devem|deverá|deverão|precisa|têm? de|vai|ficou de|devrà|devono|dovrà|debe|deben|deberá|ficou com|fica com|ficaram de|ficou responsável|cabe [aà]o?|se charge|se chargera|à la charge")
+    decision: lex("decided|agreed|approved|rejected|décidé|décide|approuvé|convenu|validé|rejeté|beschlossen|entschieden|genehmigt|vereinbart|abgelehnt|decidéiert|zougestëmmt|ofgeleent|decidiu|decidido|aprovad[oa]|acordad[oa]|rejeitad[oa]|deciso|approvat[oa]|concordat[oa]|respint[oa]|decidió|aprobad[oa]|acordó|rechazad[oa]|decidimos|decidiu-se|decidimo|aprovámos|aprovamos|acordámos|acordamos|aprobamos|acordamos"),
+    action: lex("will|must|shall|needs? to|has to|follow up|to do|doit|doivent|devra|à faire|muss|müssen|wird|soll|sollen|mussen|wäert|deve|devem|deverá|deverão|precisa|têm? de|vai|ficou de|devrà|devono|dovrà|debe|deben|deberá|ficou com|fica com|ficaram de|ficou responsável|cabe [aà]o?|se charge|se chargera|à la charge|precisamos|temos de|temos que|é preciso|é necessário|il faut|il faudra|nous devons|on doit|es necesario|es preciso|hay que|tenemos que|necesitamos|bisogna|occorre|dobbiamo|è necessario")
   };
   var NEGATION = /(?<![\p{L}])(no|not|never|without|aucune?|pas|sans|kein|keine[nr]?|nicht|ohne|keng|keen|net|não|sem|nenhuma?|non|senza|nessun[ao]?|sin|ningún|ninguna)\s+(?:\p{L}+\s+)?$/iu;
   var URGENT = lex("urgent|urgently|asap|immediately|critical|today|immédiatement|critique|dringend|sofort|kritisch|direkt|urgente|imediatamente|crítico|immediatamente|critico|inmediatamente");
-  var MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|juni|juli|oktober|dezember|januar|mäerz|abrëll|mee|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|enero|febrero|mayo|junio|julio|septiembre|octubre|noviembre|diciembre";
+  var MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|juni|juli|oktober|dezember|mäerz|abrëll|mee|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|enero|febrero|mayo|junio|julio|septiembre|octubre|noviembre|diciembre";
   var ORDINAL_DATE = new RegExp("(\\b\\d{1,2})\\.(?=\\s+(?:" + MONTHS + ")(?![\\p{L}]))", "giu");
   var DUE = [
     /\b\d{4}-\d{2}-\d{2}\b/u,
@@ -28,9 +28,11 @@
     new RegExp("(?<![\\p{L}])(?:" + MONTHS + ")\\s+\\d{1,2}(?!\\d)(?:,?\\s+\\d{4})?", "iu"),
     /\b[QT][1-4]\s*20\d{2}\b/u,
     /(?<![\p{L}])até\s+(?:a\s+)?(?:segunda|terça|quarta|quinta|sexta|sábado)(?:-feira)?(?![\p{L}])/iu,
+    /* Day and month without a year, two digits each ("20/12"); "24/7" and "1/2" are not dates. */
+    /(?<![\d.\/])(?:0[1-9]|[12]\d|3[01])\/(?:0[1-9]|1[0-2])(?![\d\/]|[.,]\d)/u,
     lex("today|tomorrow|monday|tuesday|wednesday|thursday|friday|aujourd’hui|demain|lundi|mardi|mercredi|jeudi|vendredi|heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|hoje|amanhã|segunda-feira|sexta-feira|oggi|domani|lunedì|venerdì|hoy|mañana|lunes|viernes")
   ];
-  var NOT_OWNER = /^(a|o|as|os|um|uma|un|une|we|i|it|they|he|she|this|that|the|there|which|who|nous|on|il|elle|ils|ce|cela|wir|es|sie|er|das|mir|nós|ele|ela|isso|noi|esso|nosotros|ello|action|decision|risk|team)$/iu;
+  var NOT_OWNER = /^(a|o|as|os|um|uma|un|une|we|i|it|they|he|she|this|that|the|there|which|who|nous|on|il|elle|ils|ce|cela|wir|es|sie|er|das|mir|nós|ele|ela|isso|noi|esso|nosotros|ello|action|decision|risk|team|note|nota|notes|notas|obs|ps|agenda|assunto|subject|objet|re|betreff|oggetto|asunto|info|atenção|attention|objetivo)$/iu;
   var NAME = "([\\p{Lu}][\\p{L}'-]*(?:\\s+[\\p{Lu}][\\p{L}'-]*)?)";
   /* Indirect and passive phrasing in Portuguese and French ("ficou com a Ana", "sera préparé par Marie"). */
   var INDIRECT = [
@@ -41,10 +43,14 @@
     "(?:à la charge d(?:e\\s+|[’'])|confiée?s?\\s+à\\s+|[Cc][’']est\\s+)" + NAME,
     "(?:sera|seront)\\s+\\p{L}+(?:é|i|is|t)e?s?\\s+par\\s+" + NAME
   ].map(function (p) { return new RegExp(p, "u"); });
+  /* "Ana: enviar o relatório": a name, a colon and a task verb. */
+  var DIRECTIVE = /^([\p{Lu}][\p{L}'-]*(?:\s+(?:team|équipe|[\p{Lu}][\p{L}'-]*))?)\s*:\s+(?=(?:\p{L}{2,}(?:ar|er|ir|are|ere|ire|dre)(?![\p{L}])|(?:send|review|prepare|check|update|call|schedule|draft|share|finish|complete|confirm|book|fix|write|test)(?![\p{L}])|.*(?<![\p{L}])(?:schicken|senden|prüfen|vorbereiten|erstellen|abschließen|planen)[.!]?$))/u;
+  /* Leading article before a name ("O João" -> "João"). */
+  var ARTICLE = /^(?:(?:O|A|Os|As|Le|La|Les|Il|El|Der|Die|Das|De|Den|The)\s+|[LD][’'])(?=\p{Lu})/u;
   var OWNER = [
     /(?:owner|responsable|verantwortlich|responsável|responsabile)\s*[:=]\s*([\p{Lu}][\p{L}'-]*(?:\s+[\p{Lu}][\p{L}'-]*){0,2})/u,
     /(?<![\p{L}\p{N}._%+-])@([\p{L}][\p{L}\d._-]{1,30})/u,
-    /^([\p{Lu}][\p{L}'-]*(?:\s+(?:team|lead|équipe|[\p{Lu}][\p{L}'-]*)){0,2})\s+(?:to|will|must|shall|needs to|has to|doit|va|devra|muss|wird|soll|vai|deve|deverá|tem de|precisa|devrà|debe|deberá)\s/u
+    /^([\p{Lu}][\p{L}'-]*(?:\s+(?:(?:(?:de|da|do|dos|das|des|du)\s+)?[\p{Lu}][\p{L}'-]*|team|lead|équipe)){0,2})\s+(?:to|will|must|shall|needs to|has to|doit|va|devra|muss|wird|soll|vai|deve|deverá|tem de|precisa|devrà|debe|deberá)\s/u
   ];
   var ABBR = /\b(e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|M|Mme|Art|art|vs|cf|z\.B|d\.h|Nr|No|approx)\./gu;
   var STOP = /^(this|that|with|from|have|will|must|shall|been|were|their|there|about|pour|avec|dans|cette|sont|nous|eine|einer|nicht|wird|sind|para|como|mais|pelo|pela|sono|della|nella|este|esta|pero|also|then|than|into)$/iu;
@@ -76,6 +82,8 @@
       if (hit && order[j] !== "action" && NEGATION.test(s.slice(0, hit.index + hit[0].length - hit[1].length))) continue;
       if (hit) return { type: order[j], rule: hit[1], text: s };
     }
+    var named = s.match(DIRECTIVE);
+    if (named && !NOT_OWNER.test(named[1])) return { type: "action", rule: "owner + verb", text: s };
     /* "Security team to complete ... by 15 January": a named owner plus a date is an action. */
     if (owner(s) && due(s)) return { type: "action", rule: "owner + date", text: s };
     return { type: "note", rule: "", text: s };
@@ -88,10 +96,12 @@
     return "";
   }
   function owner(s) {
-    var rules = OWNER.concat(INDIRECT);
+    var rules = OWNER.concat(INDIRECT, [DIRECTIVE]);
     for (var i = 0; i < rules.length; i++) {
       var m = s.match(rules[i]);
-      if (m && !NOT_OWNER.test(m[1])) return m[1].replace(/[._-]+$/, "");
+      if (!m) continue;
+      var name = m[1].replace(ARTICLE, "").replace(/[._-]+$/, "");
+      if (!NOT_OWNER.test(name)) return name;
     }
     return "";
   }
@@ -123,7 +133,7 @@
   }
   /* Tax numbers, individuals and companies (registry: docs/tax-ids.md). A labelled value is masked whatever its
      length or grouping. Short acronyms are case-sensitive because many are also ordinary words. */
-  var TAX_ACRONYMS = "NIF|NIPC|NIE|CIF|DNI|CUIT|CUIL|RUT|RUC|RFC|CURP|NIT|RTN|RIF|CPF|CNPJ|MEI|SSN|ITIN|ATIN|PTIN|EIN|FEIN|TIN|SIN|BN|UTR|NINO|CRN|PPSN?|CRO|SIREN|SIRET|RCS|KBO|BCE|BSN|RSIN|KVK|UID|UIDNr|IDE|AHV|AVS|HRB|HRA|NIP|REGON|PESEL|OIB|EIK|CUI|CNP|DIČ|IČO|IČ DPH|CVR|CPR|HETU|OCN|ИНН|УНП|БИН|ИИН|ЕГРПОУ|ІПН|VKN|TCKN|PAN|TAN|GSTIN|NTN|BIN|ABN|ACN|TFN|IRD|NZBN|UEN|NRIC|USCC|TRN|CR No|KRA PIN|NUIT|NUIS|NIPT|JMBG|EMBS|ПИБ|PIB|ICE|NUP|ssPIN|EGN|JMBG|EMBG|EDB|EMŠO|AMKA|AFM|HKID|NIK|NID|NPWP|IIN|PPSN|PPS|IDNP|CNIC|NIC|PSN|NHS|CHI|NHI|IRD|CURP|IMSS|RUN|RNC|JIB|GST|VSK|VASK|MWST|TVA-Nr|UNZR|RG|SSN/ITIN|ЕДБ|СТИР|ІНПП|БСН|ЖСН|ЄДРПОУ|РНОКПП|NRT|ИНН/КПП|ОГРН|СНИЛС";
+  var TAX_ACRONYMS = "NIF|NIPC|NIE|CIF|DNI|CUIT|CUIL|RUT|RUC|RFC|CURP|NIT|RTN|RIF|CPF|CNPJ|MEI|SSN|ITIN|ATIN|PTIN|EIN|FEIN|TIN|SIN|BN|UTR|NINO|CRN|PPSN?|CRO|SIREN|SIRET|RCS|KBO|BCE|BSN|RSIN|KVK|UID|UIDNr|IDE|AHV|AVS|HRB|HRA|NIP|REGON|PESEL|OIB|EIK|CUI|CNP|DIČ|IČO|IČ DPH|CVR|CPR|HETU|OCN|ИНН|УНП|БИН|ИИН|ЕГРПОУ|ІПН|VKN|TCKN|PAN|TAN|GSTIN|NTN|BIN|ABN|ACN|TFN|IRD|NZBN|UEN|NRIC|USCC|TRN|CR No|KRA PIN|NUIT|NUIS|NIPT|JMBG|EMBS|ПИБ|PIB|ICE|NUP|ssPIN|EGN|EMBG|EDB|EMŠO|AMKA|AFM|HKID|NIK|NID|NPWP|IIN|PPSN|PPS|IDNP|CNIC|NIC|PSN|NHS|CHI|NHI|IMSS|RUN|RNC|JIB|GST|VSK|VASK|MWST|TVA-Nr|UNZR|RG|SSN/ITIN|ЕДБ|СТИР|ІНПП|БСН|ЖСН|ЄДРПОУ|РНОКПП|NRT|ИНН/КПП|ОГРН|СНИЛС";
   var TAX_NAMES = "n\\.?\\s?[º°o]\\.?\\s?(?:de\\s)?(?:contribuinte|TVA|IVA)|contribuinte|número (?:fiscal|de identificação fiscal|de contribuinte)|identificação fiscal|inscrição (?:estadual|municipal)|tax(?:payer)? (?:identification )?(?:id|number|no\\.?|ref(?:erence)?)|(?:VAT|GST) ?(?:id|number|no\\.?|reg(?:istration)?(?: no\\.?)?)|company (?:registration )?(?:number|no\\.?)|num[ée]ro (?:fiscal|d[’']identification fiscale|de TVA|SIREN|SIRET)|TVA intracommunautaire|matricule(?: national)?|n[uú]mero de identificaci[óo]n (?:fiscal|tributaria)|registro (?:fiscal|federal de contribuyentes)|codice fiscale|partita IVA|P\\.\\s?IVA|C\\.F\\.|Steuer-?(?:ID|identifikationsnummer|nummer)|USt-?Id(?:-?Nr\\.?|Nr\\.?)?|Umsatzsteuer-?ID|Handelsregister(?:nummer)?|UID-Nummer|Steiernummer|TVA-Nummer|BTW(?:-nummer)?|organisationsnummer|personnummer|Y-tunnus|momsnummer|national (?:identification|identity|id) (?:number|no\\.?|card)|personal (?:identification )?(?:number|code)|identity (?:card )?number|ID (?:number|no\\.?|card)|social (?:security|insurance) number|national insurance(?: number| no\\.?)?|corporate number|unified social credit (?:code|identifier)|insurance number|Aadhaar(?: card)?|Kennitala|kennitala|rodné číslo|rodne cislo|isikukood|henkilötunnus|asmens kodas|personas kods|fødselsnummer|organisasjonsnummer|orgnr\\.?|org\\.?\\s?nr\\.?|samordningsnummer|Mispar Zehut|T\\.?C\\.? Kimlik(?: No)?|Steuer-?IdNr\\.?|AHV(?:-Nr\\.?)?|N[o°º]\\.? AVS|Sozialversicherungsnummer|Matricule(?: CNS)?|numéro de sécurité sociale|INSEE(?: code)?|carte d[’']identité|numéro d[’']identification(?: national)?|cartão de cidadão|bilhete de identidade|número de identificação(?: civil| da segurança social)?|NISS|carteira de identidade|c[ée]dula(?: (?:de (?:ciudadan[ií]a|identidad|identificaci[óo]n)|jur[ií]dica))?|documento de identidad|número de la seguridad social|carta d[’']identit[àa]|tessera sanitaria|身份证号码?|統一社會信用代碼|統編|주민등록번호|رقم الهوية|C\\.O\\.E\\.|adószám|PVM kodas|PVN|ΑΦΜ|My Number|法人番号|マイナンバー|统一社会信用代码|纳税人识别号|사업자등록번호|الرقم الضريبي";
   var TOKEN = "[A-Z0-9]*\\d[A-Z0-9]*(?:\\([A-Z0-9]\\))?";
   var VALUE = "((?:[A-Z]{1,4}[ .-]?)?" + TOKEN + "(?:[ .\\/+-]" + TOKEN + "|[.\\/-][A-Z]{1,3}(?![\\p{L}\\d])| [A-Z](?![\\p{L}\\d]))*)";
@@ -233,10 +243,13 @@
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; /* spreadsheet formula injection guard */
     return '"' + s.replace(/"/g, '""') + '"';
   }
-  function toCsv(brief) {
-    var rows = [["type", "text", "owner", "due", "priority"]];
+  /* "labels" localises headers and values; without it the file keeps the neutral English codes. */
+  function toCsv(brief, labels) {
+    var rows = [labels ? labels.headers : ["type", "text", "owner", "due", "priority"]];
     ["decisions", "actions", "risks", "questions"].forEach(function (k) {
-      brief[k].forEach(function (i) { rows.push([i.type, i.text, i.owner, i.due, i.priority]); });
+      brief[k].forEach(function (i) {
+        rows.push([labels ? labels[i.type] : i.type, i.text, i.owner, i.due, labels ? labels[i.priority] : i.priority]);
+      });
     });
     return rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n") + "\r\n";
   }
@@ -247,7 +260,7 @@
       if (!brief[k].length) return;
       out.push("", "## " + heading[k], "");
       brief[k].forEach(function (i) {
-        var meta = [i.owner, i.due].filter(Boolean).join(", ");
+        var meta = [i.owner, i.due, heading.priority ? heading.priority + ": " + heading[i.priority] : ""].filter(Boolean).join(", ");
         out.push("- " + i.text + (meta ? " (" + meta + ")" : ""));
       });
     });

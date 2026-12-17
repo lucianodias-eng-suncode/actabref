@@ -14,7 +14,7 @@
 <meta name="dc.identifier" content="LGD-SUNCODE-2026-824AC4B4FE898B5AC6AA">
 <meta name="provenance-contact" content="contact@digitalprojects.dev">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#134e4a">
+<meta name="theme-color" content="#0A111F">
 <meta property="og:title" content="Actabref | Confidentialité et mentions légales">
 <meta property="og:description" content="Synthèse exécutive dans le navigateur, sans envoi de texte. Turns notes into decisions, actions and risks on your device.">
 <meta property="og:type" content="website">
@@ -24,29 +24,100 @@
 <meta name="apple-mobile-web-app-title" content="Actabref">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="./app.css">
+<script src="./pages.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
-<main class="mx-auto max-w-3xl space-y-6 px-4 py-8 text-sm leading-relaxed">
-<p><a class="underline" href="./">← Actabref</a></p>
-<section class="card space-y-2" lang="fr"><h1 class="text-xl font-bold">Confidentialité et mentions légales</h1>
-<p><strong>Éditeur :</strong> L.G.D. / SUN CODE .dev Solutions. <a class="underline" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
-<p><strong>Vos contenus :</strong> traités uniquement dans votre navigateur ; ils ne sont pas transmis à l’éditeur. Pas de cookies, pas de statistiques, pas de publicité. La langue choisie est enregistrée localement et effaçable.</p>
-<p><strong>Hébergement :</strong> Cloudflare, Inc. traite l’adresse IP et des données techniques de connexion pour distribuer et protéger le site, et peut transférer des données hors de l’EEE selon sa politique. Base : intérêt légitime (art. 6, par. 1, point f, RGPD).</p>
+<body class="min-h-screen">
+<header class="bar no-print"><div class="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-2"><a class="flex min-h-[44px] items-center gap-2 font-bold" href="./"><img src="./icons/icon.svg" alt="" width="32" height="32">← Actabref</a><select id="lang" class="field w-auto" aria-label="Langue / Language"><option value="fr">Français</option><option value="en">English</option><option value="lb">Lëtzebuergesch</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="es">Español</option></select></div></header>
+<main class="mx-auto max-w-3xl space-y-4 px-4 py-6 text-sm leading-relaxed">
+<div class="space-y-4" data-l="fr" lang="fr">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Confidentialité et mentions légales</h1>
+<p><strong>Éditeur :</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>Vos contenus</strong> (le texte collé) sont traités uniquement dans votre navigateur ; ils ne sont pas transmis à l’éditeur. Pas de cookies, pas de statistiques, pas de publicité. La langue choisie est enregistrée localement et effaçable.</p>
+<p><strong>Hébergement :</strong> Cloudflare, Inc. traite l’adresse IP et des données techniques de connexion pour distribuer et protéger le site, et peut transférer des données hors de l’EEE selon sa politique. Base : intérêt légitime (art. 6, par. 1, point f, RGPD et UK GDPR).</p>
 <p><strong>Vos droits :</strong> accès, rectification, effacement, opposition et réclamation auprès de la CNPD (Luxembourg), de l’ICO (Royaume-Uni) ou de votre autorité locale. Visiteurs situés au Brésil : la LGPD s’applique aussi et vous pouvez saisir l’ANPD.</p>
-<p><strong>Limites :</strong> outil d’aide fourni « en l’état ». Il ne constitue ni un conseil juridique, ni un audit, ni une certification. Aucune affiliation avec une autorité publique.</p></section>
-<section class="card space-y-2" lang="en"><h2 class="text-xl font-bold">Privacy and legal notice</h2>
-<p><strong>Publisher:</strong> L.G.D. / SUN CODE .dev Solutions, contact@digitalprojects.dev.</p>
+<p><strong>Limites :</strong> outil d’aide fourni « en l’état ». Il ne constitue ni un conseil juridique, ni un audit, ni une certification. Aucune affiliation avec une autorité publique.</p>
+<p><strong>Revu le :</strong> 17 décembre 2026.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Finalité et bonne foi</h2>
+<p>Projet de développement technologique et didactique, proposé gratuitement au bénéfice du public, sans publicité, sans vente et sans collecte de données. Il ne s’agit ni d’une œuvre caritative enregistrée, ni d’une association, ni d’un organisme reconnu d’utilité publique, et il n’est affilié à aucune autorité ni marque.</p>
+<p>Réalisé avec respect et sans intention de nuire ni de porter atteinte aux droits de quiconque. Titulaires de droits, autorités, organisations et utilisateurs : pour toute question, correction ou proposition, écrivez à <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Nous répondons de bonne foi, recherchons d’abord une solution amiable et corrigeons ou retirons un contenu lorsque c’est justifié. Cette déclaration ne limite les droits de personne.</p></section>
+</div>
+<div class="space-y-4" data-l="en" lang="en">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Privacy and legal notice</h1>
+<p><strong>Publisher:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
 <p><strong>Your content</strong> (the text you paste) is processed only in your browser and is not sent to the publisher. No cookies, analytics or advertising. The chosen language is stored locally and can be erased.</p>
 <p><strong>Hosting:</strong> Cloudflare, Inc. processes IP addresses and technical connection data to deliver and protect the site, and may transfer data outside the EEA under its own policy. Basis: legitimate interest (GDPR and UK GDPR art. 6(1)(f)).</p>
 <p><strong>Your rights:</strong> access, rectification, erasure, objection, and a complaint to the CNPD (Luxembourg), the ICO (UK) or your local authority. Visitors located in Brazil: the LGPD also applies, and you may contact the ANPD.</p>
 <p><strong>Limits:</strong> a support tool provided "as is". It is not legal advice, an audit or a certification, and has no affiliation with any public authority.</p>
-<p><strong>Reviewed:</strong> 16 December 2026.</p></section>
-<section class="card space-y-2" lang="fr"><h2 class="text-xl font-bold">Finalité et bonne foi</h2>
-<p>Projet de développement technologique et didactique, proposé gratuitement au bénéfice du public, sans publicité, sans vente et sans collecte de données. Il ne s’agit ni d’une œuvre caritative enregistrée, ni d’une association, ni d’un organisme reconnu d’utilité publique, et il n’est affilié à aucune autorité ni marque.</p>
-<p>Réalisé avec respect et sans intention de nuire ni de porter atteinte aux droits de quiconque. Titulaires de droits, autorités, organisations et utilisateurs : pour toute question, correction ou proposition, écrivez à <a class="underline" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Nous répondons de bonne foi, recherchons d’abord une solution amiable et corrigeons ou retirons un contenu lorsque c’est justifié. Cette déclaration ne limite les droits de personne.</p></section>
-<section class="card space-y-2" lang="en"><h2 class="text-xl font-bold">Purpose and good faith</h2>
+<p><strong>Reviewed:</strong> 17 December 2026.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Purpose and good faith</h2>
 <p>A technology-development and educational project, offered free of charge for the public benefit, with no advertising, sales or data collection. It is not a registered charity, non-profit body or recognised public-utility organisation, and it is not affiliated with any authority or brand.</p>
-<p>It is made with respect and with no intention to harm anyone or infringe anyone's rights. Rights holders, authorities, organisations and users: for any concern, correction or proposal, write to <a class="underline" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. We answer in good faith, seek an amicable solution first, and correct or withdraw content where justified. This statement does not limit anyone's legal rights.</p></section>
+<p>It is made with respect and with no intention to harm anyone or infringe anyone's rights. Rights holders, authorities, organisations and users: for any concern, correction or proposal, write to <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. We answer in good faith, seek an amicable solution first, and correct or withdraw content where justified. This statement does not limit anyone's legal rights.</p></section>
+</div>
+<div class="space-y-4" data-l="lb" lang="lb">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Dateschutz a rechtlech Hiweiser</h1>
+<p><strong>Editeur:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>Är Inhalter</strong> (den agefüügten Text) ginn nëmmen an Ärem Browser veraarbecht a ginn net un den Editeur geschéckt. Keng Cookien, keng Statistiken, keng Reklamm. Déi gewielte Sprooch gëtt lokal gespäichert a kann geläscht ginn.</p>
+<p><strong>Hosting:</strong> Cloudflare, Inc. veraarbecht d’IP-Adress an technesch Verbindungsdaten, fir de Site ze liwweren an ze schützen, a kann no senger eegener Politik Donnéeën ausserhalb vum EWR iwwerdroen. Basis: berechtegt Interessi (DSGVO an UK GDPR Art. 6(1)(f)).</p>
+<p><strong>Är Rechter:</strong> Zougang, Korrektur, Läschung, Widdersproch a Reklamatioun bei der CNPD (Lëtzebuerg), dem ICO (Vereenegt Kinnekräich) oder Ärer lokaler Autoritéit. Visiteuren a Brasilien: d’LGPD gëllt och, an Dir kënnt Iech un d’ANPD wenden.</p>
+<p><strong>Grenzen:</strong> en Hëllefsmëttel, dat „sou wéi et ass“ zur Verfügung gestallt gëtt. Et ass keng Rechtsberodung, keen Audit a keng Zertifizéierung an huet keng Bindung un eng ëffentlech Autoritéit.</p>
+<p><strong>Iwwerpréift:</strong> 17. Dezember 2026.</p>
+<p class="text-muted">Iwwersetzung zur Informatioun; déi franséisch an englesch Versioune gëllen.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Zweck a gudde Glawen</h2>
+<p>En Technologie- a Bildungsprojet, gratis fir d’Allgemengheet, ouni Reklamm, ouni Verkaf an ouni Datesammlung. Et ass keng agedroen Wuelfaartsorganisatioun, keng ASBL a keng Organisatioun vun ëffentlechem Notzen an huet keng Bindung un eng Autoritéit oder Mark.</p>
+<p>E gëtt mat Respekt gemaach an ouni d’Absicht, engem ze schueden oder seng Rechter ze verletzen. Rechtsinhaber, Autoritéiten, Organisatiounen a Benotzer: fir Froen, Korrekturen oder Propositioune schreift un <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Mir äntweren a guddem Glawen, sichen als éischt eng frëndlech Léisung a korrigéieren oder läschen Inhalter, wann dat gerechtfäerdegt ass. Dës Erklärung schränkt keng Rechter an.</p></section>
+</div>
+<div class="space-y-4" data-l="de" lang="de">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Datenschutz und Impressum</h1>
+<p><strong>Herausgeber:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>Ihre Inhalte</strong> (der eingefügte Text) werden nur in Ihrem Browser verarbeitet und nicht an den Herausgeber gesendet. Keine Cookies, keine Statistik, keine Werbung. Die gewählte Sprache wird lokal gespeichert und kann gelöscht werden.</p>
+<p><strong>Hosting:</strong> Cloudflare, Inc. verarbeitet IP-Adressen und technische Verbindungsdaten, um die Website auszuliefern und zu schützen, und kann Daten nach eigener Richtlinie außerhalb des EWR übermitteln. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO und UK GDPR).</p>
+<p><strong>Ihre Rechte:</strong> Auskunft, Berichtigung, Löschung, Widerspruch und Beschwerde bei der CNPD (Luxemburg), dem ICO (Vereinigtes Königreich) oder Ihrer örtlichen Behörde. Besucher in Brasilien: Die LGPD gilt ebenfalls, Sie können sich an die ANPD wenden.</p>
+<p><strong>Grenzen:</strong> ein Hilfsmittel, das „wie besehen“ bereitgestellt wird. Es ist keine Rechtsberatung, kein Audit und keine Zertifizierung und steht in keiner Verbindung zu einer Behörde.</p>
+<p><strong>Stand:</strong> 17. Dezember 2026.</p>
+<p class="text-muted">Übersetzung zur Information; maßgeblich sind die französische und die englische Fassung.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Zweck und guter Glaube</h2>
+<p>Ein Technologie- und Bildungsprojekt, kostenlos zum Nutzen der Allgemeinheit, ohne Werbung, Verkauf oder Datensammlung. Es ist weder eine eingetragene Wohltätigkeitsorganisation noch ein gemeinnütziger Träger und mit keiner Behörde oder Marke verbunden.</p>
+<p>Es wird mit Respekt und ohne Absicht erstellt, jemandem zu schaden oder Rechte zu verletzen. Rechteinhaber, Behörden, Organisationen und Nutzer: Bei Fragen, Korrekturen oder Vorschlägen schreiben Sie an <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Wir antworten nach Treu und Glauben, suchen zuerst eine gütliche Lösung und berichtigen oder entfernen Inhalte, wenn dies berechtigt ist. Diese Erklärung beschränkt keine Rechte.</p></section>
+</div>
+<div class="space-y-4" data-l="pt" lang="pt">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Privacidade e aviso legal</h1>
+<p><strong>Editor:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>Os seus conteúdos</strong> (o texto colado) são tratados apenas no seu navegador e não são enviados ao editor. Sem cookies, sem estatísticas, sem publicidade. O idioma escolhido é guardado localmente e pode ser apagado.</p>
+<p><strong>Alojamento:</strong> A Cloudflare, Inc. trata o endereço IP e dados técnicos de ligação para distribuir e proteger o site e pode transferir dados para fora do EEE de acordo com a sua política. Fundamento: interesse legítimo (art. 6.º, n.º 1, alínea f), do RGPD e do UK GDPR).</p>
+<p><strong>Os seus direitos:</strong> acesso, retificação, apagamento, oposição e reclamação junto da CNPD (Luxemburgo), do ICO (Reino Unido) ou da sua autoridade local. Visitantes localizados no Brasil: a LGPD também se aplica e pode contactar a ANPD.</p>
+<p><strong>Limites:</strong> ferramenta de apoio fornecida “tal como está”. Não constitui parecer jurídico, auditoria nem certificação e não tem afiliação a qualquer autoridade pública.</p>
+<p><strong>Revisto em:</strong> 17 de dezembro de 2026.</p>
+<p class="text-muted">Tradução informativa; prevalecem as versões francesa e inglesa.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Finalidade e boa-fé</h2>
+<p>Projeto de desenvolvimento tecnológico e didático, disponibilizado gratuitamente em benefício do público, sem publicidade, sem vendas e sem recolha de dados. Não é uma instituição de caridade registada, uma associação sem fins lucrativos nem uma entidade reconhecida de utilidade pública, e não está afiliado a qualquer autoridade ou marca.</p>
+<p>É feito com respeito e sem intenção de prejudicar ninguém ou de violar direitos. Titulares de direitos, autoridades, organizações e utilizadores: para qualquer questão, correção ou proposta, escrevam para <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Respondemos de boa-fé, procuramos primeiro uma solução amigável e corrigimos ou retiramos conteúdos quando se justifica. Esta declaração não limita os direitos de ninguém.</p></section>
+</div>
+<div class="space-y-4" data-l="it" lang="it">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Privacy e note legali</h1>
+<p><strong>Editore:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>I tuoi contenuti</strong> (il testo incollato) sono trattati solo nel browser e non vengono inviati all’editore. Nessun cookie, nessuna statistica, nessuna pubblicità. La lingua scelta è salvata localmente e può essere cancellata.</p>
+<p><strong>Hosting:</strong> Cloudflare, Inc. tratta l’indirizzo IP e i dati tecnici di connessione per distribuire e proteggere il sito e può trasferire dati fuori dal SEE secondo la propria politica. Base: legittimo interesse (art. 6, par. 1, lett. f, GDPR e UK GDPR).</p>
+<p><strong>I tuoi diritti:</strong> accesso, rettifica, cancellazione, opposizione e reclamo alla CNPD (Lussemburgo), all’ICO (Regno Unito) o all’autorità locale. Visitatori in Brasile: si applica anche la LGPD ed è possibile rivolgersi all’ANPD.</p>
+<p><strong>Limiti:</strong> strumento di supporto fornito “così com’è”. Non è un parere legale, un audit né una certificazione e non è affiliato ad alcuna autorità pubblica.</p>
+<p><strong>Rivisto il:</strong> 17 dicembre 2026.</p>
+<p class="text-muted">Traduzione informativa; fanno fede le versioni francese e inglese.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Finalità e buona fede</h2>
+<p>Progetto di sviluppo tecnologico e didattico, offerto gratuitamente a beneficio del pubblico, senza pubblicità, vendite né raccolta di dati. Non è un ente benefico registrato, un’organizzazione senza scopo di lucro né un ente di pubblica utilità riconosciuto e non è affiliato ad alcuna autorità o marchio.</p>
+<p>È realizzato con rispetto e senza intenzione di nuocere o violare diritti altrui. Titolari di diritti, autorità, organizzazioni e utenti: per domande, correzioni o proposte scrivete a <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Rispondiamo in buona fede, cerchiamo prima una soluzione amichevole e correggiamo o rimuoviamo i contenuti quando è giustificato. Questa dichiarazione non limita i diritti di nessuno.</p></section>
+</div>
+<div class="space-y-4" data-l="es" lang="es">
+<section class="card space-y-3"><h1 class="text-xl font-bold">Privacidad y aviso legal</h1>
+<p><strong>Editor:</strong> L.G.D. / SUN CODE .dev Solutions, <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>.</p>
+<p><strong>Sus contenidos</strong> (el texto pegado) se tratan solo en su navegador y no se envían al editor. Sin cookies, sin estadísticas, sin publicidad. El idioma elegido se guarda localmente y puede borrarse.</p>
+<p><strong>Alojamiento:</strong> Cloudflare, Inc. trata la dirección IP y datos técnicos de conexión para distribuir y proteger el sitio, y puede transferir datos fuera del EEE según su política. Base: interés legítimo (art. 6.1.f del RGPD y del UK GDPR).</p>
+<p><strong>Sus derechos:</strong> acceso, rectificación, supresión, oposición y reclamación ante la CNPD (Luxemburgo), la ICO (Reino Unido) o su autoridad local. Visitantes situados en Brasil: también se aplica la LGPD y puede dirigirse a la ANPD.</p>
+<p><strong>Límites:</strong> herramienta de apoyo facilitada “tal cual”. No es asesoramiento jurídico, auditoría ni certificación y no está afiliada a ninguna autoridad pública.</p>
+<p><strong>Revisado:</strong> 17 de diciembre de 2026.</p>
+<p class="text-muted">Traducción informativa; prevalecen las versiones francesa e inglesa.</p></section>
+<section class="card space-y-3"><h2 class="text-xl font-bold">Finalidad y buena fe</h2>
+<p>Proyecto de desarrollo tecnológico y didáctico, ofrecido gratuitamente en beneficio del público, sin publicidad, ventas ni recogida de datos. No es una organización benéfica registrada, una entidad sin ánimo de lucro ni un organismo reconocido de utilidad pública, y no está afiliado a ninguna autoridad ni marca.</p>
+<p>Se realiza con respeto y sin intención de perjudicar a nadie ni de vulnerar derechos. Titulares de derechos, autoridades, organizaciones y usuarios: para cualquier duda, corrección o propuesta, escriban a <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a>. Respondemos de buena fe, buscamos primero una solución amistosa y corregimos o retiramos contenidos cuando está justificado. Esta declaración no limita los derechos de nadie.</p></section>
+</div>
 </main>
 </body>
 </html>

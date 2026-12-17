@@ -32,9 +32,9 @@
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
-  var deferred = null, listeners = [];
+  var deferred = null;
   w.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); deferred = e; listeners.forEach(function (f) { f(); });
+    e.preventDefault(); deferred = e;
   });
   function standalone() {
     return w.matchMedia("(display-mode: standalone)").matches || w.navigator.standalone === true;
@@ -62,7 +62,6 @@
   }
   w.Core = {
     LANGS: LANGS, NAMES: NAMES, store: store, detect: detect, pick: pick,
-    download: download, install: install, standalone: standalone,
-    onInstallable: function (f) { listeners.push(f); if (deferred) f(); }
+    download: download, install: install, standalone: standalone
   };
 })(window);

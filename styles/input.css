@@ -4,12 +4,43 @@
 @tailwind utilities;
 [x-cloak] { display: none !important; }
 .i18n-pending body > * { visibility: hidden; }
-@layer components {
-  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6; }
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600; }
-  .btn-main { @apply btn bg-slate-900 text-white hover:bg-slate-700; }
-  .btn-soft { @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100; }
-  .field { @apply min-h-[44px] w-full rounded-xl border border-slate-400 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600; }
+@layer base {
+  html { color-scheme: dark; background-color: theme(colors.canvas); }
+  body { @apply bg-canvas text-ink antialiased; background-image: radial-gradient(ellipse 80% 40rem at 50% -8rem, theme(colors.cobalt.DEFAULT / 18%), transparent 70%); background-repeat: no-repeat; }
 }
+@layer components {
+  .bar { @apply sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur; }
+  .card { @apply rounded-2xl border border-line bg-surface/80 p-4 sm:p-6; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full border border-cobalt-glow/30 bg-cobalt/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cobalt-glow; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-center text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-glow; }
+  .btn-main { @apply btn border-cobalt-glow/30 bg-gradient-to-b from-cobalt to-cobalt-hover text-white hover:brightness-110; box-shadow: 0 4px 20px -6px theme(colors.cobalt.DEFAULT / 70%); }
+  .btn-soft { @apply btn border-line bg-field/60 text-ink hover:border-cobalt-glow/50; }
+  .btn-danger { @apply btn border-rose-400/40 bg-rose-500/10 text-rose-200 hover:border-rose-300; }
+  .field { @apply min-h-[44px] w-full rounded-xl border border-edge bg-field px-3 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt-glow; }
+  .link { @apply underline decoration-cobalt-glow/60 underline-offset-2 hover:text-cobalt-glow; }
+  .check { @apply h-5 w-5 shrink-0; accent-color: theme(colors.cobalt.DEFAULT); }
+  .switch { @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-edge bg-field transition checked:border-cobalt-glow/40 checked:bg-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-glow disabled:cursor-not-allowed disabled:opacity-40; }
+  /* The knob is a background: Firefox draws no pseudo-elements on inputs. */
+  .switch { background-image: radial-gradient(circle at 11px 50%, theme('colors.ink') 8.5px, transparent 9.5px); }
+  .switch:checked { background-image: radial-gradient(circle at calc(100% - 11px) 50%, theme('colors.ink') 8.5px, transparent 9.5px); }
+}
+.meter { display: block; width: 100%; height: 6px; border: 0; border-radius: 9999px; overflow: hidden; appearance: none; -webkit-appearance: none; background: theme(colors.line); }
+.meter::-webkit-progress-bar { background: theme(colors.line); }
+.meter::-webkit-progress-value { background: linear-gradient(90deg, theme(colors.cobalt.DEFAULT), theme(colors.cobalt.glow)); border-radius: 9999px; }
+.meter::-moz-progress-bar { background: theme(colors.cobalt.glow); border-radius: 9999px; }
+.print-only { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-@media print { .no-print { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+@media print {
+  html { color-scheme: light; }
+  * { transition: none !important; }
+  * { color: #000 !important; -webkit-text-fill-color: currentColor !important; background: transparent !important; box-shadow: none !important; border-color: #999 !important; text-shadow: none !important; filter: none !important; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .card { border: 0 !important; padding: 0 !important; }
+  li { break-inside: avoid; }
+  svg circle:first-child { stroke: #ddd !important; }
+}
+@media screen { .screen-hidden { display: none !important; } }
+.text-accent { background: linear-gradient(135deg, theme(colors.cobalt.DEFAULT), theme(colors.cobalt.glow)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media print { .text-accent { background: none !important; } }

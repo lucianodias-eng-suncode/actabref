@@ -2,7 +2,7 @@
 /* Interface text. Order: fr, en, lb, de, pt, it, es. French is the primary language, English the fallback. */
 window.UI = {
 tagline:["Synthèse exécutive déterministe","Deterministic executive briefing","Deterministesch Exekutiv-Synthes","Deterministisches Executive Briefing","Síntese executiva determinística","Sintesi esecutiva deterministica","Síntesis ejecutiva determinista"],
-title:["Transformez vos notes en plan d’action","Turn raw notes into an action plan","Aus Notizen en Aktiounsplang maachen","Aus Notizen wird ein Aktionsplan","Transforme notas num plano de ação","Trasforma le note in un piano d’azione","Convierta notas en un plan de acción"],
+title:["Transformez vos notes en [plan d’action]","Turn raw notes into an [action plan]","Aus Notizen en [Aktiounsplang] maachen","Aus Notizen wird ein [Aktionsplan]","Transforme notas num [plano de ação]","Trasforma le note in un [piano d’azione]","Convierta notas en un [plan de acción]"],
 intro:["Résumé, décisions, actions, risques et questions, extraits sur votre appareil. Le texte n’est ni envoyé ni enregistré.","Summary, decisions, actions, risks and open questions, extracted on your device. The text is never sent or stored.","Resumé, Entscheedungen, Aktiounen, Risiken a Froen, op Ärem Apparat. Den Text gëtt weder geschéckt nach gespäichert.","Zusammenfassung, Entscheidungen, Aktionen, Risiken und Fragen, auf Ihrem Gerät. Der Text wird weder gesendet noch gespeichert.","Resumo, decisões, ações, riscos e perguntas, extraídos no seu dispositivo. O texto não é enviado nem guardado.","Riepilogo, decisioni, azioni, rischi e domande, estratti sul dispositivo. Il testo non viene inviato né salvato.","Resumen, decisiones, acciones, riesgos y preguntas, en su dispositivo. El texto no se envía ni se guarda."],
 input:["Texte source","Source text","Quelltext","Quelltext","Texto-fonte","Testo sorgente","Texto fuente"],
 placeholder:["Collez un compte rendu, un e-mail ou des notes…","Paste meeting minutes, an e-mail or notes…","Protokoll, E-Mail oder Notizen hei apechen…","Protokoll, E-Mail oder Notizen einfügen…","Cole uma ata, um e-mail ou notas…","Incolla un verbale, un’e-mail o note…","Pegue un acta, un correo o notas…"],
@@ -45,14 +45,28 @@ type_decision:["Décision", "Decision", "Entscheedung", "Entscheidung", "Decisã
 type_action:["Action", "Action", "Aktioun", "Aktion", "Ação", "Azione", "Acción"],
 type_risk:["Risque", "Risk", "Risiko", "Risiko", "Risco", "Rischio", "Riesgo"],
 type_question:["Question", "Question", "Fro", "Frage", "Pergunta", "Domanda", "Pregunta"],
-type_note:["Note", "Note", "Notiz", "Notiz", "Nota", "Nota", "Nota"]
+type_note:["Note", "Note", "Notiz", "Notiz", "Nota", "Nota", "Nota"],
+private:["100 % local et privé","100% local and private","100 % lokal a privat","100 % lokal und privat","100% local e privado","100% locale e privato","100 % local y privado"],
+readyTitle:["Prêt à analyser","Ready to analyse","Prett fir z’analyséieren","Bereit zur Analyse","Pronto para analisar","Pronto per l’analisi","Listo para analizar"],
+tab_summary:["Résumé","Summary","Resumé","Überblick","Resumo","Riepilogo","Resumen"],
+tab_decisions:["Décisions","Decisions","Entscheedungen","Entscheidungen","Decisões","Decisioni","Decisiones"],
+tab_actions:["Actions","Actions","Aktiounen","Aktionen","Ações","Azioni","Acciones"],
+tab_risks:["Risques","Risks","Risiken","Risiken","Riscos","Rischi","Riesgos"],
+tab_questions:["Questions","Questions","Froen","Fragen","Perguntas","Domande","Preguntas"],
+nothing:["Rien détecté dans cette catégorie.","Nothing found in this category.","Näischt an dëser Kategorie fonnt.","In dieser Kategorie nichts gefunden.","Nada encontrado nesta categoria.","Nulla trovato in questa categoria.","No se ha encontrado nada en esta categoría."],
+confirmClear:["Effacer le texte et le brief ?","Clear the text and the brief?","Den Text an de Brief läschen?","Text und Brief löschen?","Limpar o texto e a síntese?","Cancellare il testo e il brief?","¿Borrar el texto y el brief?"],
+confirmDiscard:["Le texte a changé. Générer à nouveau supprime vos corrections. Continuer ?","The text has changed. Generating again discards your edits. Continue?","Den Text huet sech geännert. Nei generéieren läscht Är Korrekturen. Weiderfueren?","Der Text wurde geändert. Neu erstellen verwirft Ihre Korrekturen. Fortfahren?","O texto mudou. Gerar de novo descarta as suas correções. Continuar?","Il testo è cambiato. Rigenerare elimina le correzioni. Continuare?","El texto ha cambiado. Generar de nuevo descarta sus correcciones. ¿Continuar?"],
+confirmSample:["Remplacer votre texte par l’exemple ?","Replace your text with the sample?","Ären Text duerch d’Beispill ersetzen?","Ihren Text durch das Beispiel ersetzen?","Substituir o seu texto pelo exemplo?","Sostituire il tuo testo con l’esempio?","¿Sustituir su texto por el ejemplo?"],
+rule_owner_date:["responsable + date","owner + date","Verantwortlechen + Datum","Verantwortliche + Datum","responsável + data","responsabile + data","responsable + fecha"],
+rule_owner_verb:["responsable + verbe","owner + verb","Verantwortlechen + Verb","Verantwortliche + Verb","responsável + verbo","responsabile + verbo","responsable + verbo"],
+printed:["Imprimé le","Printed on","Gedréckt den","Gedruckt am","Impresso em","Stampato il","Impreso el"]
 };
 window.SAMPLES = [
 "Comité de préparation DORA du 16 décembre.\nDécision : déployer des journaux immuables avant T1 2027.\nÉquipe Sécurité doit terminer l’AIPD avant le 15 janvier 2027.\nRisque : le test de bascule est en retard.\nAction : Marie doit planifier le test de résilience urgent.\nQui valide le registre des prestataires ?",
 "DORA readiness committee, 16 December.\nDecision: deploy immutable audit logs before Q1 2027.\nSecurity team to complete the DPIA review by 15 January 2027.\nRisk: the failover test is delayed.\nAction: Marie will schedule the resilience test urgently.\nWho signs off the third-party register?",
-"DORA-Comité vum 16. Dezember.\nEntscheedung: onverännerlech Logge virun T1 2027 aféieren.\nAktioun: d’Sécherheetsteam muss d’DPIA bis de 15 Januar 2027 fäerdeg maachen.\nRisiko: den Failover-Test huet Verspéidung.\nWien guttheescht de Fournisseur-Register?",
+"DORA-Comité vum 16. Dezember.\nEntscheedung: onverännerlech Logge virun T1 2027 aféieren.\nAktioun: Marc muss d’DPIA bis de 15. Januar 2027 fäerdeg maachen.\nRisiko: den Failover-Test huet Verspéidung.\nWien guttheescht de Fournisseur-Register?",
 "DORA-Ausschuss vom 16. Dezember.\nBeschluss: unveränderliche Protokolle vor Q1 2027 einführen.\nAktion: Security Team muss die DSFA bis 15. Januar 2027 abschließen.\nRisiko: Der Failover-Test ist verspätet.\nWer genehmigt das Anbieterregister?",
-"Comité DORA de 16 de dezembro.\nDecisão: implementar registos imutáveis antes do T1 2027.\nAção: Equipa Segurança precisa de concluir a AIPD até 15 de janeiro de 2027.\nRisco: o teste de failover está atrasado.\nQuem aprova o registo de fornecedores?",
+"Comité DORA de 16 de dezembro.\nDecisão: implementar registos imutáveis antes do T1 2027.\nAção: Equipa de Segurança precisa de concluir a AIPD até 15 de janeiro de 2027.\nRisco: o teste de failover está atrasado.\nQuem aprova o registo de fornecedores?",
 "Comitato DORA del 16 dicembre.\nDecisione: introdurre log immutabili prima del T1 2027.\nAzione: Marco deve completare la DPIA entro il 15 gennaio 2027.\nRischio: il test di failover è in ritardo.\nChi approva il registro dei fornitori?",
 "Comité DORA del 16 de diciembre.\nDecisión: implantar registros inmutables antes del T1 2027.\nAcción: Lucía debe terminar la EIPD antes del 15 de enero de 2027.\nRiesgo: la prueba de conmutación va con retraso.\n¿Quién aprueba el registro de proveedores?"
 ];

@@ -276,3 +276,65 @@ class ActabrefTests(PlatformTests, AppTest):
         page.goto(self.base + "legal")
         self.assertNotIn("Gapwiechter", page.content())
         self.assertIn("Visitors located in Brazil: the LGPD also applies", page.content())
+
+    def test_turning_masking_on_after_generating_updates_the_result(self):
+        page = self.open(locale="en-GB")
+        page.uncheck("#mask")
+        page.fill("#raw", "Action: Marie will write to ana@example.com.")
+        page.click("#generate")
+        self.assertIn("ana@example.com", page.inner_text("#actions"))
+        page.check("#mask")
+        wait_js(page, "!document.querySelector('#actions').textContent.includes('ana@example.com')")
+
+    def test_clear_and_regenerate_protect_manual_work(self):
+        page = self.open(locale="en-GB")
+        page.fill("#raw", "Action: Marie will test.")
+        page.click("#generate")
+        page.click("#edit")
+        owner = page.locator("#actions input")
+        owner.fill("Paul")
+        owner.press("Tab")
+        page.click("#generate")
+        self.assertIn("Owner: Paul", page.inner_text("#actions"), "same text keeps the corrections")
+        page.fill("#raw", "Action: Marie will test again.")
+        page.once("dialog", lambda d: d.dismiss())
+        page.click("#generate")
+        self.assertIn("Owner: Paul", page.inner_text("#actions"))
+        page.once("dialog", lambda d: d.dismiss())
+        page.click("#clear")
+        self.assertNotEqual(page.input_value("#raw"), "")
+        page.once("dialog", lambda d: d.accept())
+        page.click("#clear")
+        wait_js(page, "document.querySelector('#raw').value === ''")
+
+    def test_owner_without_article_and_more_action_phrasings(self):
+        page = self.open()
+        first = lambda text: page.evaluate("t => ActaEngine.analyze(t).items[0]", text)
+        self.assertEqual(first("O João deve enviar o relatório.")["owner"], "João")
+        self.assertEqual(first("A Equipa de Segurança precisa de concluir a AIPD.")["owner"], "Equipa de Segurança")
+        for text in ("Precisamos de rever o contrato.", "Il faut tester le plan.", "Es necesario revisar el registro.", "Bisogna aggiornare il registro.", "Ana: enviar o relatório."):
+            self.assertEqual(first(text)["type"], "action", text)
+        self.assertEqual(first("Ana: enviar o relatório.")["owner"], "Ana")
+        self.assertEqual(first("Decidimos avançar com o piloto.")["type"], "decision")
+        self.assertEqual(first("Rui deve entregar até 20/12.")["due"], "20/12")
+        for text in ("Suporte 24/7 para todos.", "Cerca de 1/2 do orçamento.", "Nota: rever depois."):
+            item = first(text)
+            self.assertEqual((item["due"], item["owner"]), ("", ""), text)
+
+    def test_result_tabs_filter_on_screen_and_print_everything(self):
+        page = self.open(locale="en-GB")
+        page.click("#sample")
+        page.click('#tabs [data-tab="risks"]')
+        self.assertTrue(page.is_visible("#risks"))
+        self.assertFalse(page.is_visible("#actions"))
+        page.emulate_media(media="print")
+        self.assertTrue(page.is_visible("#actions"))
+
+    def test_exports_carry_priority_and_localised_headers(self):
+        page = self.open(locale="pt-PT")
+        page.click("#sample")
+        for button, expected in (("#md", "Prioridade: "), ("#csv", '"Tipo","Texto-fonte","Responsável","Prazo","Prioridade"')):
+            with page.expect_download() as info:
+                page.click(button)
+            with open(info.value.path(), encoding="utf-8-sig") as handle:
+                self.assertIn(expected, handle.read())
