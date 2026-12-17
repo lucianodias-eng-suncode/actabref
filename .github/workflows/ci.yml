@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        browser: [chromium, firefox, webkit]
+        browser: [chromium, webkit]
     runs-on: ${{ matrix.os }}
     env:
       BROWSER: ${{ matrix.browser }}

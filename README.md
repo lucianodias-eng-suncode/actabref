@@ -54,7 +54,7 @@ Connect this repository, leave the build command empty and set the output direct
 
 ## Supported platforms
 
-CI: Linux, macOS and Windows with Chromium, Firefox and WebKit, plus phone emulation (Pixel on Chromium, iPhone on WebKit). Emulation is not a real device: physical iPhone, iPad and Android devices have not been tested. Offline behaviour is tested on Chromium.
+CI: Linux, macOS and Windows with Chromium and WebKit, plus phone emulation (Pixel on Chromium, iPhone on WebKit). Emulation is not a real device: physical iPhone, iPad and Android devices have not been tested. Firefox is not tested. Offline behaviour is tested on Chromium.
 
 ## Limits
 
