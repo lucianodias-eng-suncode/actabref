@@ -1,3 +1,4 @@
+import datetime
 from tests.common import AppTest, wait_js
 from tests.common_browser import PlatformTests
 
@@ -110,6 +111,15 @@ TAX_SAMPLES = (
 
 
 class ActabrefTests(PlatformTests, AppTest):
+    def test_footer_year_follows_the_clock_and_never_goes_back(self):
+        page = self.open()
+        for now, shown in ((datetime.datetime(2027, 1, 1, 12), "2027"), (datetime.datetime(2025, 6, 1, 12), "2026")):
+            page.clock.set_fixed_time(now)
+            page.reload()
+            wait_js(page, "window.Alpine !== undefined")
+            self.assertEqual(page.inner_text("footer .year"), shown)
+        self.assertEqual(self.problems, [])
+
     def test_each_language_sample_yields_every_section(self):
         page = self.open()
         for index, code in enumerate(LANGS):

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (17 December 2026)
+
+- The footer year now changes by itself each 1 January.
+
 ## 1.2.0 (17 December 2026)
 
 - New dark, purple-free interface on desktop and mobile with result tabs and new icon.
