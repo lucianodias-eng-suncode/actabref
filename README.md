@@ -6,6 +6,8 @@ Turns meeting notes into decisions, actions, risks and questions with determinis
 
 **Live:** https://actabref.pages.dev/ · **Zip:** https://github.com/lucianodias-eng-suncode/actabref/releases/latest/download/actabref.zip · **Brief:** [actabref-dec-2026.pdf](actabref-dec-2026.pdf) · **Manual FR/EN/LB:** [docs/actabref-manual-fr-en-lb-dec-2026.pdf](docs/actabref-manual-fr-en-lb-dec-2026.pdf)
 
+Verify the zip was built by this repository's CI: `gh attestation verify actabref.zip -R lucianodias-eng-suncode/actabref`
+
 ## The problem
 
 Notes get lost and owners and dates are forgotten; many teams cannot paste internal text into an online AI service.

@@ -1,4 +1,5 @@
 """Shared fixtures: a local server with production headers and one browser per test class (Python Playwright)."""
+import time
 import os
 import sys
 import threading
@@ -12,6 +13,15 @@ sys.path.insert(0, str(ROOT / "tools"))
 from serve import make_server  # noqa: E402
 
 BROWSER = os.environ.get("BROWSER", "chromium")
+
+
+def wait_js(page, expression, timeout=10.0):
+    """Poll with evaluate(): wait_for_function needs eval, which Trusted Types blocks on WebKit."""
+    end = time.monotonic() + timeout
+    while not page.evaluate(expression):
+        if time.monotonic() > end:
+            raise AssertionError("timed out waiting for: " + expression)
+        page.wait_for_timeout(100)
 
 
 class AppTest(unittest.TestCase):
@@ -39,5 +49,5 @@ class AppTest(unittest.TestCase):
         page.on("pageerror", lambda e: self.problems.append(str(e)))
         page.on("request", lambda r: self.requests.append(r.url))
         page.goto(self.base)
-        page.wait_for_function("window.Alpine !== undefined")
+        wait_js(page, "window.Alpine !== undefined")
         return page

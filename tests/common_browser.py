@@ -1,5 +1,5 @@
 """Behaviour every app must have: clean console, same-origin only, language negotiation, offline, small screens."""
-from tests.common import BROWSER, AppTest
+from tests.common import BROWSER, AppTest, wait_js
 
 
 class PlatformTests:
@@ -24,7 +24,7 @@ class PlatformTests:
         page = self.open(locale="de-DE")
         page.select_option("#lang", "en")
         page.reload()
-        page.wait_for_function("window.Alpine !== undefined")
+        wait_js(page, "window.Alpine !== undefined")
         self.assertEqual(page.input_value("#lang"), "en")
 
     def test_no_horizontal_scroll_on_a_small_phone(self):
@@ -38,7 +38,7 @@ class PlatformTests:
         page.evaluate("navigator.serviceWorker.ready.then(() => true)")
         page.context.set_offline(True)
         page.reload()
-        page.wait_for_function("window.Alpine !== undefined")
+        wait_js(page, "window.Alpine !== undefined")
         self.assertTrue(page.locator("h1").first.inner_text())
         page.goto(self.base + "legal")
         self.assertIn("Cloudflare", page.content())
