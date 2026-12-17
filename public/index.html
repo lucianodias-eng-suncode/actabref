@@ -55,8 +55,10 @@
     <section class="card no-print" aria-labelledby="h-input">
       <div class="flex items-center justify-between gap-2"><h2 id="h-input" class="text-lg font-bold" x-text="t('input')">Texte source</h2><button type="button" id="sample" class="btn-soft" x-on:click="sample" x-text="t('sample')">Charger un exemple</button></div>
       <label class="sr-only" for="raw" x-text="t('input')">Texte source</label>
-      <textarea id="raw" rows="12" maxlength="100000" class="field mt-3" x-model="raw" :placeholder="t('placeholder')" placeholder="Collez un compte rendu, un e-mail ou des notes…"></textarea>
-      <label class="mt-2 flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" class="h-5 w-5" x-model="redact"><span x-text="t('redact')">Masquer e-mails, IBAN et téléphones</span></label>
+      <textarea id="raw" rows="12" maxlength="100000" class="field mt-3" x-model="raw" x-on:paste="pasted" x-on:input="typed" :placeholder="t('placeholder')" placeholder="Collez un compte rendu, un e-mail ou des notes…"></textarea>
+      <label class="mt-2 flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" class="h-5 w-5" x-model="redact"><span x-text="t('redact')">Masquer e-mails, IBAN, téléphones et numéros fiscaux (NIF, CPF, CNPJ)</span></label>
+      <label class="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" id="long" class="h-5 w-5" x-model="longNumbers" :disabled="!redact"><span x-text="t('longNumbers')">Masquer aussi les longs numéros (8 chiffres ou plus)</span></label>
+      <p x-cloak x-show="full" id="truncated" role="alert" class="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-900" x-text="t('truncated')"></p>
       <div class="mt-2 flex gap-2"><button type="button" id="generate" class="btn-main flex-1" x-on:click="generate" x-text="t('generate')">Générer le brief</button><button type="button" class="btn-soft" x-on:click="clear" x-text="t('clear')">Effacer</button></div>
       <p class="mt-3 text-xs text-slate-600" x-text="t('limits')">Analyse par règles, sans modèle d’IA. Des éléments peuvent manquer ou être mal classés : relisez toujours.</p>
     </section>
@@ -69,8 +71,13 @@
             <ul class="mt-1 list-disc pl-5 text-sm"><template x-for="(s, n) in brief.summary" :key="n"><li x-text="s"></li></template></ul></div>
           <template x-for="s in sections" :key="s.key">
             <div :id="s.key"><h3 class="text-xs font-bold uppercase text-slate-600" x-text="s.title"></h3>
-              <ul class="mt-2 space-y-2"><template x-for="i in s.items" :key="i.id"><li class="rounded-xl border-l-4 bg-slate-50 p-3" :class="tone(i)"><p class="text-sm" x-text="i.text"></p><p class="mt-1 text-xs text-slate-600" x-text="meta(i)"></p></li></template></ul></div>
+              <ul class="mt-2 space-y-2"><template x-for="i in s.items" :key="i.id"><li class="rounded-xl border-l-4 bg-slate-50 p-3" :class="tone(i)"><p class="text-sm" x-text="i.text"></p><p class="mt-1 text-xs text-slate-600" x-text="meta(i)"></p>
+                <template x-if="editing"><div class="no-print mt-2 grid gap-2 sm:grid-cols-2">
+                  <select class="field" :data-id="i.id" :aria-label="t('type')" x-on:change="setType"><template x-for="k in types" :key="k"><option :value="k" :selected="k === i.type" x-text="typeName(k)"></option></template></select>
+                  <input type="text" class="field" maxlength="80" :data-id="i.id" :aria-label="t('owner')" :placeholder="t('owner')" :value="i.owner" x-on:change="setOwner">
+                </div></template></li></template></ul></div>
           </template>
+          <button type="button" id="edit" class="btn-soft no-print w-full" :aria-pressed="editing" x-on:click="toggleEdit" x-text="t(editing ? 'done' : 'edit')"></button>
           <div class="no-print grid grid-cols-2 gap-2">
             <button type="button" class="btn-soft" x-on:click="copy" x-text="t(copied ? 'copied' : 'copy')"></button>
             <button type="button" id="md" class="btn-soft" x-on:click="saveMd" x-text="t('md')"></button>
