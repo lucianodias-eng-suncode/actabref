@@ -59,14 +59,16 @@ On Linux also run `python3 -m playwright install-deps chromium`. On Windows use 
 
 **Re-run the test yourself** (Google PageSpeed Insights, live site, current result): [mobile](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Factabref.pages.dev%2F&form_factor=mobile) · [desktop](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Factabref.pages.dev%2F&form_factor=desktop)
 
-Lighthouse 12.8.2 lab run on 18 December 2026 against a local copy of `public/` served with gzip and long cache lifetimes (no CDN; Lighthouse default throttling):
+**Live site result** (Google PageSpeed Insights, mobile, 18 December 2026, 16:52 Brasília time): Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop was not measured on the live site.
+
+Local lab run (Lighthouse 12.8.2) on 18 December 2026 against a local copy of `public/` served with gzip and long cache lifetimes (no CDN; Lighthouse default throttling):
 
 | Preset | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | Full report |
 |---|---|---|---|---|---|---|---|---|
 | Mobile | 99 | 100 | 100 | 100 | 1.5 s | 120 ms | 0 | [HTML](docs/quality/lighthouse-mobile-dec-2026.html) · [JSON](docs/quality/lighthouse-mobile-dec-2026.json) |
 | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 | [HTML](docs/quality/lighthouse-desktop-dec-2026.html) · [JSON](docs/quality/lighthouse-desktop-dec-2026.json) |
 
-Scores vary between runs and differ from the live site, so the reports are dated evidence, not a guarantee; the links above give a current figure. Method and commands: [docs/quality/README.md](docs/quality/README.md). The reports live in `docs/`, outside `public/`, so they are not published with the site.
+Scores vary between runs and differ from the live site, so the reports are dated evidence, not a guarantee; the re-test links above give a current figure. Method and commands: [docs/quality/README.md](docs/quality/README.md). The reports live in `docs/`, outside `public/`, so they are not published with the site.
 
 ## Supported platforms
 
