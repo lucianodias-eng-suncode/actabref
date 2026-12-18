@@ -8,6 +8,8 @@
 
 Verify the zip was built by this repository's CI: `gh attestation verify actabref.zip -R lucianodias-eng-suncode/actabref`
 
+> Quick guide in English, French, Portuguese and Luxembourgish: [Markdown](docs/actabref-quick-guide.md) · [PDF](docs/actabref-quick-guide.pdf)
+
 ## Overview
 
 Notes get lost and owners and dates are forgotten; many teams cannot paste internal text into an online AI service.
