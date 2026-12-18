@@ -59,7 +59,7 @@ On Linux also run `python3 -m playwright install-deps chromium`. On Windows use 
 
 **Re-run the test yourself** (Google PageSpeed Insights, live site, current result): [mobile](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Factabref.pages.dev%2F&form_factor=mobile) · [desktop](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Factabref.pages.dev%2F&form_factor=desktop)
 
-**Live site result** (Google PageSpeed Insights, mobile, 18 December 2026, 16:52 Brasília time): Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop was not measured on the live site.
+**Live site result** (Google PageSpeed Insights, mobile, 18 December 2026, 16:52 Brasília time): Performance 100 · Accessibility 100 · Best practices 100 · SEO 100. Desktop (same report, 18 December 2026, 17:05 Brasília time): Performance 100 · Accessibility 100 · Best practices 100 · SEO 100.
 
 Local lab run (Lighthouse 12.8.2) on 18 December 2026 against a local copy of `public/` served with gzip and long cache lifetimes (no CDN; Lighthouse default throttling):
 
