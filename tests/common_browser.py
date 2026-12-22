@@ -13,6 +13,8 @@ class PlatformTests:
         for locale, expected in (("fr-LU", "fr"), ("en-GB", "en"), ("lb-LU", "lb"), ("de-DE", "de"),
                                  ("pt-BR", "pt"), ("it-IT", "it"), ("es-ES", "es"), ("ja-JP", "fr")):
             page = self.open(locale=locale)
+            if locale == "lb-LU" and BROWSER == "webkit" and not page.evaluate("navigator.language").startswith("lb"):
+                continue  # this WebKit build cannot emulate Luxembourgish (seen on Windows)
             self.assertEqual(page.evaluate("document.documentElement.lang"), expected, locale)
 
     def test_every_text_has_seven_translations(self):
