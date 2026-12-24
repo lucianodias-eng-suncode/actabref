@@ -2,7 +2,7 @@
 /* Legal and 404 pages: show the block for the saved or system language. Without JavaScript every language stays visible. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "lb", "de", "pt", "it", "es"];
+  var LANGS = ["en", "fr"];
   var key = document.documentElement.getAttribute("data-app") + ".lang";
   var select = document.getElementById("lang");
   function saved() { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -12,7 +12,7 @@
       var code = String(list[i]).toLowerCase().split("-")[0];
       if (LANGS.indexOf(code) !== -1) return code;
     }
-    return "fr";
+    return "en";
   }
   function show(code) {
     document.documentElement.lang = code;

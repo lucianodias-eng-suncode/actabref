@@ -3,7 +3,7 @@ document.addEventListener("alpine:init", function () {
   "use strict";
   window.Alpine.data("app", function () {
     return {
-      lang: "fr", raw: "", redact: true, longNumbers: false, editing: false, truncated: false, types: ["decision", "action", "risk", "question", "note"],
+      lang: "en", raw: "", redact: true, longNumbers: false, editing: false, truncated: false, types: ["decision", "action", "risk", "question", "note"],
       tabs: ["summary", "decisions", "actions", "risks", "questions"], tab: "summary", lastRaw: "", edits: {}, installed: Core.standalone(),
       brief: null, copied: false, showHelp: false,
       init: function () {
@@ -102,7 +102,7 @@ document.addEventListener("alpine:init", function () {
       },
       tone: function (i) { return { high: "border-l-rose-400", medium: "border-l-amber-400", low: "border-l-slate-500" }[i.priority]; },
       get printHead() {
-        var locale = { lb: "de-LU", en: "en-GB", pt: "pt-PT" }[this.lang] || this.lang;
+        var locale = this.lang === "fr" ? "fr" : "en-GB";
         return "Actabref · " + this.t("printed") + " " + new Date().toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
       },
       markdown: function () {

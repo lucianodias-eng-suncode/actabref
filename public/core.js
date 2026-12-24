@@ -2,8 +2,8 @@
 /* Shared runtime: language negotiation, PWA install, offline support, safe downloads. */
 (function (w) {
   "use strict";
-  var LANGS = ["fr", "en", "lb", "de", "pt", "it", "es"];
-  var NAMES = ["Français", "English", "Lëtzebuergesch", "Deutsch", "Português", "Italiano", "Español"];
+  var LANGS = ["en", "fr"];
+  var NAMES = ["English", "Français"];
   function store(key, value) {
     try {
       if (value === undefined) return w.localStorage.getItem(key);
@@ -11,7 +11,7 @@
     } catch (e) { /* storage blocked: the app keeps working in memory */ }
     return null;
   }
-  /* Saved choice, then the operating system languages in order, then French. */
+  /* Saved choice, then the operating system languages in order, then English. */
   function detect(saved, preferred) {
     if (LANGS.indexOf(saved) !== -1) return saved;
     var list = preferred || [];
@@ -19,12 +19,12 @@
       var code = String(list[i]).toLowerCase().split("-")[0];
       if (LANGS.indexOf(code) !== -1) return code;
     }
-    return "fr";
+    return "en";
   }
-  /* Missing text falls back to French, then English. Entries follow the LANGS order. */
+  /* Missing text falls back to English. Entries follow the LANGS order. */
   function pick(entry, lang) {
     if (!entry) return "";
-    return entry[LANGS.indexOf(lang)] || entry[0] || entry[1] || "";
+    return entry[LANGS.indexOf(lang)] || entry[0] || "";
   }
   function download(name, text, type) {
     var url = URL.createObjectURL(new Blob([text], { type: type }));
@@ -45,9 +45,9 @@
     deferred.prompt(); deferred = null;
     return true;
   }
-  /* The HTML ships in French. For any other language, hide the text until it is translated, so nothing jumps. */
+  /* The HTML ships in English. For any other language, hide the text until it is translated, so nothing jumps. */
   var root = document.documentElement;
-  if (detect(store(root.getAttribute("data-app") + ".lang"), w.navigator.languages || [w.navigator.language]) !== "fr") {
+  if (detect(store(root.getAttribute("data-app") + ".lang"), w.navigator.languages || [w.navigator.language]) !== "en") {
     root.classList.add("i18n-pending");
     w.setTimeout(function () { root.classList.remove("i18n-pending"); }, 2500);
   }

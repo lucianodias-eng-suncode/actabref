@@ -1,10 +1,10 @@
 # Actabref
 
-**Turns meeting notes into decisions, actions, risks and questions with deterministic rules, on your own device. Static PWA, 7 languages, no AI service involved.**
+**Turns meeting notes into decisions, actions, risks and questions with deterministic rules, on your own device. Static PWA in English and French, no AI service involved.**
 
-[![CI](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![PWA](https://img.shields.io/badge/PWA-installable%2C%20offline-5a0fc8) ![languages](https://img.shields.io/badge/languages-7-informational) ![Node.js](https://img.shields.io/badge/Node.js-not%20used-lightgrey)
+[![CI](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![PWA](https://img.shields.io/badge/PWA-installable%2C%20offline-5a0fc8) ![languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-informational) ![Node.js](https://img.shields.io/badge/Node.js-not%20used-lightgrey)
 
-**Live:** https://actabref.pages.dev/ · **Zip:** https://github.com/lucianodias-eng-suncode/actabref/releases/latest/download/actabref.zip · **Brief:** [actabref-dec-2026.pdf](actabref-dec-2026.pdf) · **Manual FR/EN/LB:** [docs/actabref-manual-en-dec-2026.pdf](docs/actabref-manual-en-dec-2026.pdf)
+**Live:** https://actabref.pages.dev/ · **Zip:** https://github.com/lucianodias-eng-suncode/actabref/releases/latest/download/actabref.zip · **Brief:** [actabref-dec-2026.pdf](actabref-dec-2026.pdf) · **Manual (EN):** [docs/actabref-manual-en-dec-2026.pdf](docs/actabref-manual-en-dec-2026.pdf)
 
 Verify the zip was built by this repository's CI: `gh attestation verify actabref.zip -R lucianodias-eng-suncode/actabref`
 
@@ -46,7 +46,7 @@ On Linux also run `python3 -m playwright install-deps chromium`. On Windows use 
 | Tax numbers, individuals and companies ([registry](docs/tax-ids.md)) | [`tests/test_actabref.py`](tests/test_actabref.py): `test_tax_numbers_are_masked_in_any_label_length_or_grouping` |
 | Brazilian CPF and CNPJ (numeric and alphanumeric) are masked | [`tests/test_actabref.py`](tests/test_actabref.py): `test_brazilian_identifiers_are_masked` |
 | Local phone numbers are masked, dates and amounts are not | [`tests/test_actabref.py`](tests/test_actabref.py): `test_local_phone_formats_are_masked_and_dates_are_not` |
-| Indirect owners in Portuguese and French are found | [`tests/test_actabref.py`](tests/test_actabref.py): `test_indirect_owners_in_portuguese_and_french` |
+| Indirect owners in French are found | [`tests/test_actabref.py`](tests/test_actabref.py): `test_indirect_owners_in_french` |
 | Items can be reclassified before export | [`tests/test_actabref.py`](tests/test_actabref.py): `test_items_can_be_reclassified_before_export` |
 | Hostile and huge input stays inert and fast | [`tests/test_actabref.py`](tests/test_actabref.py): `test_hostile_and_huge_input_stays_inert_and_fast` |
 | No third-party requests, clean console | `tests/common_browser.py`: `test_loads_without_errors_or_third_party_requests` |
@@ -80,7 +80,7 @@ CI: Linux, macOS and Windows with Chromium and WebKit, plus phone emulation (Pix
 
 ## Limits
 
-Rule-based analysis can miss or misclassify items. Masking covers e-mail addresses, IBANs, tax numbers listed in [docs/tax-ids.md](docs/tax-ids.md) (including Portuguese NIF and Brazilian CPF and CNPJ; no list is complete), international phone numbers and common national forms (Portugal, Brazil, Luxembourg mobile, France, Germany, Italy, Spain), plus long numbers on request. Other formats, names and addresses are not masked: review text before sharing. Luxembourgish and other translations have not been reviewed by native speakers.
+The interface and the text analysis cover English and French; the printed manual may still list earlier languages. Rule-based analysis can miss or misclassify items. Masking covers e-mail addresses, IBANs, tax numbers listed in [docs/tax-ids.md](docs/tax-ids.md) (including Portuguese NIF and Brazilian CPF and CNPJ; no list is complete), international phone numbers and common national forms (Portugal, Brazil, Luxembourg mobile, France, Germany, Italy, Spain), plus long numbers on request. Other formats, names and addresses are not masked: review text before sharing.
 
 ## Publish on Cloudflare Pages
 
@@ -89,7 +89,7 @@ Connect this repository, leave the build command empty and set the output direct
 ## Next steps
 
 - Test on physical iPhone, iPad and Android devices (only emulation is covered today).
-- Have native speakers review the Luxembourgish and other translations.
+- Have a native speaker review the French text.
 - Extend the masking rules to more tax-number formats ([registry](docs/tax-ids.md)); no list is complete.
 
 ## Project documentation

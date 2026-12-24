@@ -1,12 +1,12 @@
 <!doctype html>
 <!-- @owner L.G.D. | @contact contact@digitalprojects.dev | @site https://www.digitalprojects.dev/ | @rights Copyright (c) 2026 L.G.D. / SUN CODE .dev Solutions. MIT License. | SPDX-License-Identifier: MIT | @provenance LGD-SUNCODE-2026-824AC4B4FE898B5AC6AA -->
-<html lang="fr" dir="ltr" data-app="actabref">
+<html lang="en" dir="ltr" data-app="actabref">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types app">
 <title>Actabref | Deterministic executive briefing</title>
-<meta name="description" content="Synthèse exécutive dans le navigateur, sans envoi de texte. Turns notes into decisions, actions and risks on your device.">
+<meta name="description" content="Turns notes into decisions, actions and risks on your device. Synthèse exécutive dans le navigateur, sans envoi de texte.">
 <meta name="author" content="L.G.D. | SUN CODE .dev Solutions">
 <meta name="copyright" content="Copyright (c) 2026 L.G.D. / SUN CODE .dev Solutions. MIT License.">
 <meta name="dcterms.rightsHolder" content="L.G.D. | SUN CODE .dev Solutions">
@@ -18,7 +18,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0A111F">
 <meta property="og:title" content="Actabref | Deterministic executive briefing">
-<meta property="og:description" content="Synthèse exécutive dans le navigateur, sans envoi de texte. Turns notes into decisions, actions and risks on your device.">
+<meta property="og:description" content="Turns notes into decisions, actions and risks on your device. Synthèse exécutive dans le navigateur, sans envoi de texte.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -35,16 +35,16 @@
 <script src="./vendor/alpine-csp-3.17.6.min.js" defer></script>
 </head>
 <body class="min-h-screen" x-data="app">
-<noscript><p class="p-4 text-center font-semibold">Activez JavaScript pour utiliser cet outil. · Enable JavaScript to use this tool.</p></noscript>
+<noscript><p class="p-4 text-center font-semibold">Enable JavaScript to use this tool. · Activez JavaScript pour utiliser cet outil.</p></noscript>
 <header class="bar no-print">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
     <p class="flex min-w-0 items-center gap-1.5 text-sm font-bold sm:gap-2 sm:text-base"><img class="hidden h-7 w-7 min-[360px]:block sm:h-8 sm:w-8" src="./icons/icon.svg" alt="" width="32" height="32"><span class="truncate">Actabref</span></p>
     <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-      <label class="sr-only" for="lang" x-text="t('language')">Langue</label>
+      <label class="sr-only" for="lang" x-text="t('language')">Language</label>
       <select id="lang" class="field w-[7.5rem] px-1 text-[11px] sm:w-44 sm:px-3 sm:text-sm" x-model="lang" x-on:change="setLang">
-        <option value="fr">Français</option><option value="en">English</option><option value="lb">Lëtzebuergesch</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="es">Español</option>
+        <option value="en">English</option><option value="fr">Français</option>
       </select>
-      <button type="button" id="install" class="btn-soft min-w-[44px] px-3" x-show="!installed" x-on:click="installApp" :title="t('install')"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span class="sr-only sm:not-sr-only" x-text="t('install')">Installer l’app</span></button>
+      <button type="button" id="install" class="btn-soft min-w-[44px] px-3" x-show="!installed" x-on:click="installApp" :title="t('install')"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span class="sr-only sm:not-sr-only" x-text="t('install')">Install app</span></button>
     </div>
   </div>
   <p x-cloak x-show="showHelp" class="mx-auto max-w-6xl px-4 pb-3 text-sm text-muted" x-text="t('installHelp')" role="status"></p>
@@ -52,34 +52,34 @@
 <main class="mx-auto w-full max-w-6xl space-y-6 px-3 py-6 sm:px-4">
   <p class="print-only text-sm font-semibold" x-text="printHead"></p>
   <section class="no-print space-y-4 py-2 text-center sm:py-6">
-    <p class="badge"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span x-text="t('tagline')">Synthèse exécutive déterministe</span></p>
-    <h1 class="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"><span x-text="titlePart(0)">Transformez vos notes en </span><span class="text-accent" x-text="titlePart(1)">plan d’action</span><span x-text="titlePart(2)"></span></h1>
-    <p class="mx-auto max-w-2xl text-muted" x-text="t('intro')">Résumé, décisions, actions, risques et questions, extraits sur votre appareil. Le texte n’est ni envoyé ni enregistré.</p>
-    <p class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg><span x-text="t('private')">100 % local et privé</span></p>
+    <p class="badge"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span x-text="t('tagline')">Deterministic executive briefing</span></p>
+    <h1 class="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"><span x-text="titlePart(0)">Turn raw notes into an </span><span class="text-accent" x-text="titlePart(1)">action plan</span><span x-text="titlePart(2)"></span></h1>
+    <p class="mx-auto max-w-2xl text-muted" x-text="t('intro')">Summary, decisions, actions, risks and open questions, extracted on your device. The text is never sent or stored.</p>
+    <p class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg><span x-text="t('private')">100% local and private</span></p>
   </section>
   <div class="grid items-stretch gap-6 lg:grid-cols-2">
     <section class="card no-print" aria-labelledby="h-input">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="h-input" class="flex items-center gap-2 text-lg font-bold"><svg viewBox="0 0 24 24" class="h-5 w-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></svg><span x-text="t('input')">Texte source</span></h2>
-        <button type="button" id="sample" class="btn-soft" x-on:click="sample"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span x-text="t('sample')">Charger un exemple</span></button>
+        <h2 id="h-input" class="flex items-center gap-2 text-lg font-bold"><svg viewBox="0 0 24 24" class="h-5 w-5 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></svg><span x-text="t('input')">Source text</span></h2>
+        <button type="button" id="sample" class="btn-soft" x-on:click="sample"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span x-text="t('sample')">Load sample</span></button>
       </div>
-      <label class="sr-only" for="raw" x-text="t('input')">Texte source</label>
-      <textarea id="raw" rows="10" maxlength="100000" class="field mt-3" x-model="raw" x-on:paste="pasted" x-on:input="typed" :placeholder="t('placeholder')" placeholder="Collez un compte rendu, un e-mail ou des notes…"></textarea>
-      <label class="mt-3 flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" role="switch" id="mask" class="switch" x-model="redact" x-on:change="remask"><span x-text="t('redact')">Masquer e-mails, IBAN, téléphones et numéros fiscaux (NIF, CPF, CNPJ)</span></label>
-      <label class="flex min-h-[44px] items-center gap-3 text-sm text-muted"><input type="checkbox" role="switch" id="long" class="switch" x-model="longNumbers" x-on:change="remask" :disabled="!redact"><span x-text="t('longNumbers')">Masquer aussi les longs numéros (8 chiffres ou plus)</span></label>
+      <label class="sr-only" for="raw" x-text="t('input')">Source text</label>
+      <textarea id="raw" rows="10" maxlength="100000" class="field mt-3" x-model="raw" x-on:paste="pasted" x-on:input="typed" :placeholder="t('placeholder')" placeholder="Paste meeting minutes, an e-mail or notes…"></textarea>
+      <label class="mt-3 flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" role="switch" id="mask" class="switch" x-model="redact" x-on:change="remask"><span x-text="t('redact')">Mask e-mails, IBANs, phone numbers and tax numbers (NIF, CPF, CNPJ)</span></label>
+      <label class="flex min-h-[44px] items-center gap-3 text-sm text-muted"><input type="checkbox" role="switch" id="long" class="switch" x-model="longNumbers" x-on:change="remask" :disabled="!redact"><span x-text="t('longNumbers')">Also mask long numbers (8 digits or more)</span></label>
       <p x-cloak x-show="full" id="truncated" role="alert" class="mt-2 rounded-lg border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-200" x-text="t('truncated')"></p>
-      <div class="mt-3 flex gap-2"><button type="button" id="generate" class="btn-main flex-1" x-on:click="generate"><span x-text="t('generate')">Générer le brief</span><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg></button><button type="button" id="clear" class="btn-soft" x-on:click="clear"><span x-text="t('clear')">Effacer</span><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/></svg></button></div>
-      <p class="mt-3 text-center text-xs text-muted" x-text="t('limits')">Analyse par règles, sans modèle d’IA. Des éléments peuvent manquer ou être mal classés : relisez toujours.</p>
+      <div class="mt-3 flex gap-2"><button type="button" id="generate" class="btn-main flex-1" x-on:click="generate"><span x-text="t('generate')">Generate brief</span><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg></button><button type="button" id="clear" class="btn-soft" x-on:click="clear"><span x-text="t('clear')">Clear</span><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/></svg></button></div>
+      <p class="mt-3 text-center text-xs text-muted" x-text="t('limits')">Rule-based analysis, no AI model. Items can be missed or misclassified: always review.</p>
     </section>
     <section class="card flex min-w-0 flex-col" aria-labelledby="h-output" aria-live="polite">
-      <h2 id="h-output" class="text-lg font-bold" x-text="t('output')">Brief exécutif</h2>
+      <h2 id="h-output" class="text-lg font-bold" x-text="t('output')">Executive brief</h2>
       <div class="no-print mt-3 flex flex-wrap gap-1.5" role="group" :aria-label="t('output')" id="tabs">
         <template x-for="k in tabs" :key="k"><button type="button" class="min-h-[44px] rounded-full border px-3 text-xs font-semibold transition" :data-tab="k" :class="tabClass(k)" :aria-pressed="tab === k" x-on:click="setTab" x-text="t('tab_' + k)"></button></template>
       </div>
       <div x-show="!brief" class="no-print mt-3 flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-line p-6 text-center">
         <div class="flex gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt-glow"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></span><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/10 text-amber-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v4M12 17v.5"/></svg></span><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 16.5v.5"/></svg></span><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span></div>
-        <p class="font-semibold" x-text="t('readyTitle')">Prêt à analyser</p>
-        <p class="text-sm text-muted" x-text="t('empty')">Collez un texte puis générez le brief.</p>
+        <p class="font-semibold" x-text="t('readyTitle')">Ready to analyse</p>
+        <p class="text-sm text-muted" x-text="t('empty')">Paste a text, then generate the brief.</p>
       </div>
       <template x-if="brief">
         <div class="mt-3 space-y-4">
@@ -107,8 +107,8 @@
   </div>
 </main>
 <footer class="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-3 gap-y-1 border-t border-line px-4 py-6 text-center text-xs text-muted">
-  <p x-text="t('purpose')">Projet technologique et didactique, gratuit, au bénéfice du public. Ouvert au dialogue et au règlement à l’amiable.</p>
-  <p><a class="link" href="./legal" x-text="t('privacy')">Confidentialité et mentions légales</a> · © <span class="year">2026</span> L.G.D. / SUN CODE .dev Solutions · <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a></p>
+  <p x-text="t('purpose')">Free technology and educational project for the public benefit. Open to dialogue and amicable resolution.</p>
+  <p><a class="link" href="./legal" x-text="t('privacy')">Privacy and legal notice</a> · © <span class="year">2026</span> L.G.D. / SUN CODE .dev Solutions · <a class="link" href="mailto:contact@digitalprojects.dev">contact@digitalprojects.dev</a></p>
 </footer>
 </body>
 </html>

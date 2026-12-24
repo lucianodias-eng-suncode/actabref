@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (24 December 2026)
+
+- The app, its legal and 404 pages and the text analysis now cover English and French only. English is the default; French is used on French systems.
+- Masking of identifiers and phone numbers is unchanged.
+- The privacy note in LEGAL.md now mentions tax numbers.
+
 ## 1.2.1 (17 December 2026)
 
 - The footer year now changes by itself each 1 January.

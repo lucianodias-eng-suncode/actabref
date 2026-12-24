@@ -11,7 +11,7 @@ Meeting notes often contain personal and financial identifiers. Turning them int
 ## Decisions
 
 1. **Static files only, no server and no Node.js.** `public/` is served as is (Cloudflare Pages). `tools/build.py` and `tools/serve.py` are Python. No analytics, no cookies, no third-party requests (`test_loads_without_errors_or_third_party_requests`).
-2. **Deterministic rules, no AI service.** The analysis runs in `public/engine.js` in the browser. Negated statements are not treated as risks or decisions, and indirect owners are recognised in Portuguese and French (tests in `tests/test_actabref.py`).
+2. **Deterministic rules, no AI service.** The analysis runs in `public/engine.js` in the browser. Negated statements are not treated as risks or decisions, and indirect owners are recognised in French (English and French are the only supported languages) (tests in `tests/test_actabref.py`).
 3. **Mask identifiers before showing or exporting.** E-mail addresses, IBANs, international and local phone numbers, tax numbers (registry in `docs/tax-ids.md`) and Brazilian CPF and CNPJ, numeric and alphanumeric, are replaced by placeholders such as `[email]` or `[CPF]`. Dates and amounts are not masked. No registry is complete.
 4. **The user can reclassify items before export** (`test_items_can_be_reclassified_before_export`).
 5. **Hostile or huge input must stay inert and fast** (`test_hostile_and_huge_input_stays_inert_and_fast`).

@@ -40,7 +40,7 @@ class AppTest(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def open(self, locale="fr-FR", **options):
+    def open(self, locale="en-GB", **options):
         context = self.browser.new_context(locale=locale, accept_downloads=True, **options)
         self.addCleanup(context.close)
         page = context.new_page()

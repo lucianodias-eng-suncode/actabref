@@ -9,25 +9,33 @@ class PlatformTests:
         self.assertEqual(self.problems, [])
         self.assertEqual([u for u in self.requests if not u.startswith((self.base, "data:"))], [])
 
-    def test_language_follows_the_system_with_french_as_default(self):
-        for locale, expected in (("fr-LU", "fr"), ("en-GB", "en"), ("lb-LU", "lb"), ("de-DE", "de"),
-                                 ("pt-BR", "pt"), ("it-IT", "it"), ("es-ES", "es"), ("ja-JP", "fr")):
+    def test_language_is_english_unless_the_system_is_french(self):
+        for locale, expected in (("en-GB", "en"), ("fr-LU", "fr"), ("fr-CA", "fr"), ("de-DE", "en"),
+                                 ("pt-BR", "en"), ("lb-LU", "en"), ("ja-JP", "en")):
             page = self.open(locale=locale)
-            if locale == "lb-LU" and BROWSER == "webkit" and not page.evaluate("navigator.language").startswith("lb"):
-                continue  # this WebKit build cannot emulate Luxembourgish (seen on Windows)
+            preferred = page.evaluate("(navigator.languages || [navigator.language])[0]")
+            if locale == "lb-LU" and not preferred.lower().startswith("lb"):
+                continue  # some WebKit builds cannot emulate this locale
             self.assertEqual(page.evaluate("document.documentElement.lang"), expected, locale)
 
-    def test_every_text_has_seven_translations(self):
+    def test_only_english_and_french_are_offered(self):
         page = self.open()
-        missing = page.evaluate("Object.keys(UI).filter(k => UI[k].length !== 7 || UI[k].some(v => !v))")
+        for path in ("", "legal"):
+            page.goto(self.base + path)
+            values = page.eval_on_selector_all("#lang option", "o => o.map(e => e.value)")
+            self.assertEqual(values, ["en", "fr"], path)
+
+    def test_every_text_has_both_translations(self):
+        page = self.open()
+        missing = page.evaluate("Object.keys(UI).filter(k => UI[k].length !== 2 || UI[k].some(v => !v))")
         self.assertEqual(missing, [])
 
     def test_manual_language_choice_is_kept(self):
-        page = self.open(locale="de-DE")
-        page.select_option("#lang", "en")
+        page = self.open(locale="en-GB")
+        page.select_option("#lang", "fr")
         page.reload()
         wait_js(page, "window.Alpine !== undefined")
-        self.assertEqual(page.input_value("#lang"), "en")
+        self.assertEqual(page.input_value("#lang"), "fr")
 
     def test_no_horizontal_scroll_on_a_small_phone(self):
         page = self.open(viewport={"width": 320, "height": 640})

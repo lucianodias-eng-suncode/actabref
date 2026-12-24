@@ -2,7 +2,7 @@ import datetime
 from tests.common import AppTest, wait_js
 from tests.common_browser import PlatformTests
 
-LANGS = ["fr", "en", "lb", "de", "pt", "it", "es"]
+LANGS = ["en", "fr"]
 
 
 # (country, label, synthetic value, must also be masked without the label)
@@ -163,7 +163,7 @@ class ActabrefTests(PlatformTests, AppTest):
 
     def test_negated_statements_are_not_risks_or_decisions(self):
         page = self.open()
-        kinds = page.evaluate("""['There is no risk.', 'We have not decided yet.', 'Keine Risiken gefunden.', 'The release is at risk.', 'We decided to ship.']
+        kinds = page.evaluate("""['There is no risk.', 'We have not decided yet.', 'Aucun risque.', 'The release is at risk.', 'We decided to ship.']
           .map(t => { const b = ActaEngine.analyze(t); return b.risks.length * 10 + b.decisions.length; })""")
         self.assertEqual(kinds, [0, 0, 0, 10, 1])
 
@@ -240,22 +240,12 @@ class ActabrefTests(PlatformTests, AppTest):
         keep = "EUR 250 000 000, 213 456 789 €, 2026-12-17, 2026-2027, 15.01.2027, EUR 600 000 000, v1.2.10, ISO 27001:2022"
         self.assertEqual(page.evaluate("t => ActaEngine.redact(t)", keep), keep)
 
-    def test_indirect_owners_in_portuguese_and_french(self):
+    def test_indirect_owners_in_french(self):
         page = self.open()
-        cases = {"Ficou com a Ana entregar o relatório até sexta.": "Ana", "A Marina ficou responsável pelo teste.": "Marina",
-                 "O relatório será entregue pelo Carlos até sexta.": "Carlos", "Marie se charge du plan de reprise.": "Marie",
-                 "Le registre sera préparé par Julien.": "Julien", "Cabe à Paula revisar o contrato.": "Paula"}
+        cases = {"Marie se charge du plan de reprise.": "Marie", "Le registre sera préparé par Julien.": "Julien"}
         for text, owner in cases.items():
             item = page.evaluate("t => ActaEngine.analyze(t).items[0]", text)
             self.assertEqual(item["owner"], owner, text)
-        first = page.evaluate("ActaEngine.analyze('Ficou com a Ana entregar o relatório até sexta.').actions[0]")
-        self.assertEqual((first["owner"], first["due"]), ("Ana", "até sexta"))
-
-    def test_european_portuguese_actions_and_owners(self):
-        page = self.open(locale="pt-PT")
-        item = page.evaluate("ActaEngine.analyze('Rui tem de rever o registo até sexta.').actions[0]")
-        self.assertEqual((item["owner"], item["due"]), ("Rui", "até sexta"))
-        self.assertEqual(page.evaluate("UI.input[4] + '|' + UI.md[4]"), "Texto-fonte|Transferir .md")
 
     def test_items_can_be_reclassified_before_export(self):
         page = self.open(locale="en-GB")
@@ -320,14 +310,14 @@ class ActabrefTests(PlatformTests, AppTest):
     def test_owner_without_article_and_more_action_phrasings(self):
         page = self.open()
         first = lambda text: page.evaluate("t => ActaEngine.analyze(t).items[0]", text)
-        self.assertEqual(first("O João deve enviar o relatório.")["owner"], "João")
-        self.assertEqual(first("A Equipa de Segurança precisa de concluir a AIPD.")["owner"], "Equipa de Segurança")
-        for text in ("Precisamos de rever o contrato.", "Il faut tester le plan.", "Es necesario revisar el registro.", "Bisogna aggiornare il registro.", "Ana: enviar o relatório."):
+        self.assertEqual(first("La Marie doit envoyer le rapport.")["owner"], "Marie")
+        self.assertEqual(first("The Security team will complete the review.")["owner"], "Security team")
+        for text in ("Il faut tester le plan.", "We need to review the contract.", "Marie: envoyer le rapport."):
             self.assertEqual(first(text)["type"], "action", text)
-        self.assertEqual(first("Ana: enviar o relatório.")["owner"], "Ana")
-        self.assertEqual(first("Decidimos avançar com o piloto.")["type"], "decision")
-        self.assertEqual(first("Rui deve entregar até 20/12.")["due"], "20/12")
-        for text in ("Suporte 24/7 para todos.", "Cerca de 1/2 do orçamento.", "Nota: rever depois."):
+        self.assertEqual(first("Marie: envoyer le rapport.")["owner"], "Marie")
+        self.assertEqual(first("We agreed to start the pilot.")["type"], "decision")
+        self.assertEqual(first("Paul must deliver by 20/12.")["due"], "20/12")
+        for text in ("Support 24/7 for everyone.", "About 1/2 of the budget.", "Note: review later."):
             item = first(text)
             self.assertEqual((item["due"], item["owner"]), ("", ""), text)
 
@@ -341,9 +331,9 @@ class ActabrefTests(PlatformTests, AppTest):
         self.assertTrue(page.is_visible("#actions"))
 
     def test_exports_carry_priority_and_localised_headers(self):
-        page = self.open(locale="pt-PT")
+        page = self.open(locale="fr-FR")
         page.click("#sample")
-        for button, expected in (("#md", "Prioridade: "), ("#csv", '"Tipo","Texto-fonte","Responsável","Prazo","Prioridade"')):
+        for button, expected in (("#md", "Priorité: "), ("#csv", '"Type","Texte source","Responsable","Échéance","Priorité"')):
             with page.expect_download() as info:
                 page.click(button)
             with open(info.value.path(), encoding="utf-8-sig") as handle:

@@ -1,65 +1,59 @@
 /* @owner L.G.D. | @contact contact@digitalprojects.dev | SPDX-License-Identifier: MIT | @provenance LGD-SUNCODE-2026-824AC4B4FE898B5AC6AA */
-/* Actabref engine: deterministic, rule-based text analysis in seven languages. No DOM, no network. */
+/* Actabref engine: deterministic, rule-based text analysis in English and French. No DOM, no network. */
 (function (w) {
   "use strict";
   var LIMIT = 100000;
   function lex(words) { return new RegExp("(?:^|[^\\p{L}])(" + words + ")(?![\\p{L}])", "iu"); }
   var LABELS = [
-    ["decision", /^(decision|décision|decisions|décisions|entscheidung|beschluss|entscheedung|decisão|decisione|decisión)\s*:\s*/iu],
-    ["risk", /^(risk|risque|risiko|risco|rischio|riesgo|blocker)\s*:\s*/iu],
-    ["action", /^(action|todo|to-do|action item|tâche|aufgabe|aktioun|aktion|ação|tarefa|azione|acción|tarea)\s*:\s*/iu],
-    ["question", /^(question|open question|frage|fro|questão|pergunta|domanda|pregunta)\s*:\s*/iu]
+    ["decision", /^(decision|décision|decisions|décisions)\s*:\s*/iu],
+    ["risk", /^(risk|risque|blocker)\s*:\s*/iu],
+    ["action", /^(action|todo|to-do|action item|tâche)\s*:\s*/iu],
+    ["question", /^(question|open question)\s*:\s*/iu]
   ];
   var RULES = {
-    risk: lex("risks?|at risk|blocker|blocked|delays?|delayed|concerns?|issue|risques?|retard|bloqué|bloquant|risiken|risiko|verzögerung|blockiert|verspéidung|blockéiert|riscos?|atraso|bloqueado|rischio|rischi|ritardo|bloccato|riesgos?|retraso"),
-    decision: lex("decided|agreed|approved|rejected|décidé|décide|approuvé|convenu|validé|rejeté|beschlossen|entschieden|genehmigt|vereinbart|abgelehnt|decidéiert|zougestëmmt|ofgeleent|decidiu|decidido|aprovad[oa]|acordad[oa]|rejeitad[oa]|deciso|approvat[oa]|concordat[oa]|respint[oa]|decidió|aprobad[oa]|acordó|rechazad[oa]|decidimos|decidiu-se|decidimo|aprovámos|aprovamos|acordámos|acordamos|aprobamos|acordamos"),
-    action: lex("will|must|shall|needs? to|has to|follow up|to do|doit|doivent|devra|à faire|muss|müssen|wird|soll|sollen|mussen|wäert|deve|devem|deverá|deverão|precisa|têm? de|vai|ficou de|devrà|devono|dovrà|debe|deben|deberá|ficou com|fica com|ficaram de|ficou responsável|cabe [aà]o?|se charge|se chargera|à la charge|precisamos|temos de|temos que|é preciso|é necessário|il faut|il faudra|nous devons|on doit|es necesario|es preciso|hay que|tenemos que|necesitamos|bisogna|occorre|dobbiamo|è necessario")
+    risk: lex("risks?|at risk|blocker|blocked|delays?|delayed|concerns?|issue|risques?|retard|bloqué|bloquant"),
+    decision: lex("decided|agreed|approved|rejected|décidé|décide|approuvé|convenu|validé|rejeté"),
+    action: lex("will|must|shall|needs? to|has to|follow up|to do|doit|doivent|devra|à faire|se charge|se chargera|à la charge|il faut|il faudra|nous devons|on doit")
   };
-  var NEGATION = /(?<![\p{L}])(no|not|never|without|aucune?|pas|sans|kein|keine[nr]?|nicht|ohne|keng|keen|net|não|sem|nenhuma?|non|senza|nessun[ao]?|sin|ningún|ninguna)\s+(?:\p{L}+\s+)?$/iu;
-  var URGENT = lex("urgent|urgently|asap|immediately|critical|today|immédiatement|critique|dringend|sofort|kritisch|direkt|urgente|imediatamente|crítico|immediatamente|critico|inmediatamente");
-  var MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|juni|juli|oktober|dezember|mäerz|abrëll|mee|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|enero|febrero|mayo|junio|julio|septiembre|octubre|noviembre|diciembre";
-  var ORDINAL_DATE = new RegExp("(\\b\\d{1,2})\\.(?=\\s+(?:" + MONTHS + ")(?![\\p{L}]))", "giu");
+  var NEGATION = /(?<![\p{L}])(no|not|never|without|aucune?|pas|sans)\s+(?:\p{L}+\s+)?$/iu;
+  var URGENT = lex("urgent|urgently|asap|immediately|critical|today|immédiatement|critique");
+  var MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre";
   var DUE = [
     /\b\d{4}-\d{2}-\d{2}\b/u,
     /(?<![\d.\/])(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.20\d{2}(?![\d\/])/u,
     /(?<![\d.\/])(?:0[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])\.\d{2}(?![\d.\/])/u,
     /(?<![\d.\/])(?:(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])|(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01]))\/(?:20\d{2}|\d{2})(?![\d\/])/u,
-    new RegExp("(?<![\\p{L}\\d])\\d{1,2}(?:\\.|er|st|nd|rd|th)?\\s+(?:de\\s+)?(?:" + MONTHS + ")(?![\\p{L}])(?:\\s+(?:de\\s+)?\\d{4})?", "iu"),
+    new RegExp("(?<![\\p{L}\\d])\\d{1,2}(?:\\.|er|st|nd|rd|th)?\\s+(?:" + MONTHS + ")(?![\\p{L}])(?:\\s+\\d{4})?", "iu"),
     new RegExp("(?<![\\p{L}])(?:" + MONTHS + ")\\s+\\d{1,2}(?!\\d)(?:,?\\s+\\d{4})?", "iu"),
     /\b[QT][1-4]\s*20\d{2}\b/u,
-    /(?<![\p{L}])até\s+(?:a\s+)?(?:segunda|terça|quarta|quinta|sexta|sábado)(?:-feira)?(?![\p{L}])/iu,
     /* Day and month without a year, two digits each ("20/12"); "24/7" and "1/2" are not dates. */
     /(?<![\d.\/])(?:0[1-9]|[12]\d|3[01])\/(?:0[1-9]|1[0-2])(?![\d\/]|[.,]\d)/u,
-    lex("today|tomorrow|monday|tuesday|wednesday|thursday|friday|aujourd’hui|demain|lundi|mardi|mercredi|jeudi|vendredi|heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|hoje|amanhã|segunda-feira|sexta-feira|oggi|domani|lunedì|venerdì|hoy|mañana|lunes|viernes")
+    lex("today|tomorrow|monday|tuesday|wednesday|thursday|friday|aujourd’hui|demain|lundi|mardi|mercredi|jeudi|vendredi")
   ];
-  var NOT_OWNER = /^(a|o|as|os|um|uma|un|une|we|i|it|they|he|she|this|that|the|there|which|who|nous|on|il|elle|ils|ce|cela|wir|es|sie|er|das|mir|nós|ele|ela|isso|noi|esso|nosotros|ello|action|decision|risk|team|note|nota|notes|notas|obs|ps|agenda|assunto|subject|objet|re|betreff|oggetto|asunto|info|atenção|attention|objetivo)$/iu;
+  var NOT_OWNER = /^(a|un|une|we|i|it|they|he|she|this|that|the|there|which|who|nous|on|il|elle|ils|ce|cela|action|decision|risk|team|note|notes|ps|agenda|subject|objet|re|info|attention)$/iu;
   var NAME = "([\\p{Lu}][\\p{L}'-]*(?:\\s+[\\p{Lu}][\\p{L}'-]*)?)";
-  /* Indirect and passive phrasing in Portuguese and French ("ficou com a Ana", "sera préparé par Marie"). */
+  /* Indirect and passive phrasing in French ("sera préparé par Marie"). */
   var INDIRECT = [
-    "(?:[Ff]ic(?:ou|a) com|[Pp]or conta d|[Aa] cargo d|[Rr]esponsabilidade d|[Cc]abe)(?:e|a|o)?\\s+(?:a\\s+|o\\s+|à\\s+|ao\\s+)?" + NAME,
-    "(?:^|[,;]\\s*)(?:[AO]\\s+)?" + NAME + "\\s+(?:ficou|fica|ficará|vai ficar)\\s+(?:de|com|responsável|encarregad)",
-    "(?:será|serão|vai ser)\\s+\\p{L}+\\s+(?:por|pelo|pela)\\s+(?:a\\s+|o\\s+)?" + NAME,
     "(?:^|[,;]\\s*)" + NAME + "\\s+se\\s+charge(?:ra)?(?![\\p{L}])",
     "(?:à la charge d(?:e\\s+|[’'])|confiée?s?\\s+à\\s+|[Cc][’']est\\s+)" + NAME,
     "(?:sera|seront)\\s+\\p{L}+(?:é|i|is|t)e?s?\\s+par\\s+" + NAME
   ].map(function (p) { return new RegExp(p, "u"); });
-  /* "Ana: enviar o relatório": a name, a colon and a task verb. */
-  var DIRECTIVE = /^([\p{Lu}][\p{L}'-]*(?:\s+(?:team|équipe|[\p{Lu}][\p{L}'-]*))?)\s*:\s+(?=(?:\p{L}{2,}(?:ar|er|ir|are|ere|ire|dre)(?![\p{L}])|(?:send|review|prepare|check|update|call|schedule|draft|share|finish|complete|confirm|book|fix|write|test)(?![\p{L}])|.*(?<![\p{L}])(?:schicken|senden|prüfen|vorbereiten|erstellen|abschließen|planen)[.!]?$))/u;
-  /* Leading article before a name ("O João" -> "João"). */
-  var ARTICLE = /^(?:(?:O|A|Os|As|Le|La|Les|Il|El|Der|Die|Das|De|Den|The)\s+|[LD][’'])(?=\p{Lu})/u;
+  /* "Marie: planifier le test": a name, a colon and a task verb. */
+  var DIRECTIVE = /^([\p{Lu}][\p{L}'-]*(?:\s+(?:team|équipe|[\p{Lu}][\p{L}'-]*))?)\s*:\s+(?=(?:\p{L}{2,}(?:er|ir|ire|dre|ttre)(?![\p{L}])|(?:send|review|prepare|check|update|call|schedule|draft|share|finish|complete|confirm|book|fix|write|test)(?![\p{L}])))/u;
+  /* Leading article before a name ("La Marie" -> "Marie"). */
+  var ARTICLE = /^(?:(?:Le|La|Les|The)\s+|[LD][’'])(?=\p{Lu})/u;
   var OWNER = [
-    /(?:owner|responsable|verantwortlich|responsável|responsabile)\s*[:=]\s*([\p{Lu}][\p{L}'-]*(?:\s+[\p{Lu}][\p{L}'-]*){0,2})/u,
+    /(?:owner|responsable)\s*[:=]\s*([\p{Lu}][\p{L}'-]*(?:\s+[\p{Lu}][\p{L}'-]*){0,2})/u,
     /(?<![\p{L}\p{N}._%+-])@([\p{L}][\p{L}\d._-]{1,30})/u,
-    /^([\p{Lu}][\p{L}'-]*(?:\s+(?:(?:(?:de|da|do|dos|das|des|du)\s+)?[\p{Lu}][\p{L}'-]*|team|lead|équipe)){0,2})\s+(?:to|will|must|shall|needs to|has to|doit|va|devra|muss|wird|soll|vai|deve|deverá|tem de|precisa|devrà|debe|deberá)\s/u
+    /^([\p{Lu}][\p{L}'-]*(?:\s+(?:(?:(?:de|des|du)\s+)?[\p{Lu}][\p{L}'-]*|team|lead|équipe)){0,2})\s+(?:to|will|must|shall|needs to|has to|doit|va|devra)\s/u
   ];
-  var ABBR = /\b(e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|M|Mme|Art|art|vs|cf|z\.B|d\.h|Nr|No|approx)\./gu;
-  var STOP = /^(this|that|with|from|have|will|must|shall|been|were|their|there|about|pour|avec|dans|cette|sont|nous|eine|einer|nicht|wird|sind|para|como|mais|pelo|pela|sono|della|nella|este|esta|pero|also|then|than|into)$/iu;
+  var ABBR = /\b(e\.g|i\.e|etc|Dr|Mr|Mrs|Ms|M|Mme|Art|art|vs|cf|No|approx)\./gu;
+  var STOP = /^(this|that|with|from|have|will|must|shall|been|were|their|there|about|pour|avec|dans|cette|sont|nous|also|then|than|into)$/iu;
 
   function sentences(text) {
     var out = [];
     String(text).slice(0, LIMIT).split(/\r?\n+/).forEach(function (line) {
-      var clean = line.replace(/^\s*(?:[-*•–]|\d{1,3}[.)])\s+/, "").replace(ABBR, function (m) { return m.replace(/\./g, "\u0001"); })
-        .replace(ORDINAL_DATE, "$1\u0001"); /* "15. Januar" is one date, not two sentences */
+      var clean = line.replace(/^\s*(?:[-*•–]|\d{1,3}[.)])\s+/, "").replace(ABBR, function (m) { return m.replace(/\./g, "\u0001"); });
       clean.split(/(?<=[.!?])\s+(?=[\p{Lu}\d@"«(])/u).forEach(function (s) {
         s = s.replace(/\u0001/g, ".").trim();
         if (s.length > 2) out.push(s);
