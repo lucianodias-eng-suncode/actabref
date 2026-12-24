@@ -1,6 +1,9 @@
 """Behaviour every app must have: clean console, same-origin only, language negotiation, offline, small screens."""
 from tests.common import BROWSER, AppTest, wait_js
 
+# What the app itself reads; navigator.language alone can disagree with it.
+SYSTEM_LANGUAGE = "(navigator.languages || [navigator.language])[0]"
+
 
 class PlatformTests:
     def test_loads_without_errors_or_third_party_requests(self):
@@ -13,7 +16,7 @@ class PlatformTests:
         for locale, expected in (("fr-LU", "fr"), ("en-GB", "en"), ("lb-LU", "lb"), ("de-DE", "de"),
                                  ("pt-BR", "pt"), ("it-IT", "it"), ("es-ES", "es"), ("ja-JP", "fr")):
             page = self.open(locale=locale)
-            if locale == "lb-LU" and BROWSER == "webkit" and not page.evaluate("navigator.language").startswith("lb"):
+            if locale == "lb-LU" and BROWSER == "webkit" and not page.evaluate(SYSTEM_LANGUAGE).startswith("lb"):
                 continue  # this WebKit build cannot emulate Luxembourgish (seen on Windows)
             self.assertEqual(page.evaluate("document.documentElement.lang"), expected, locale)
 
