@@ -1,14 +1,16 @@
 # Actabref
 
+**Documents, English · Português · Français (manual also in Lëtzebuergesch):** [Project brief](actabref-dec-2026.pdf) · [User manual](docs/actabref-manual-dec-2026.pdf) · [Quick guide](docs/actabref-quick-guide-dec-2026.pdf)
+
 **Turns meeting notes into decisions, actions, risks and questions with deterministic rules, on your own device. Static PWA, 7 languages, no AI service involved.**
 
 [![CI](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/actabref/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![PWA](https://img.shields.io/badge/PWA-installable%2C%20offline-5a0fc8) ![languages](https://img.shields.io/badge/languages-7-informational) ![Node.js](https://img.shields.io/badge/Node.js-not%20used-lightgrey)
 
-**Live:** https://actabref.pages.dev/ · **Zip:** https://github.com/lucianodias-eng-suncode/actabref/releases/latest/download/actabref.zip · **Brief:** [actabref-dec-2026.pdf](actabref-dec-2026.pdf) · **Manual FR/EN/LB:** [docs/actabref-manual-en-dec-2026.pdf](docs/actabref-manual-en-dec-2026.pdf)
+**Live:** https://actabref.pages.dev/ · **Zip:** https://github.com/lucianodias-eng-suncode/actabref/releases/latest/download/actabref.zip
 
 Verify the zip was built by this repository's CI: `gh attestation verify actabref.zip -R lucianodias-eng-suncode/actabref`
 
-> Quick guide: [Markdown](docs/actabref-quick-guide.md) · [PDF](docs/actabref-quick-guide.pdf)
+> Quick guide: [Markdown](docs/actabref-quick-guide.md)
 
 **User guide:** [English](docs/USER-GUIDE.md)
 
