@@ -14,4 +14,4 @@ WIPO Global Brand Database, "contains the word actabref": no results. GitHub, np
 
 ## Disclaimer
 
-Rule-based analysis can miss or misclassify items. Masking covers e-mail addresses, IBANs and phone numbers in international or (area code) form; review text before sharing.
+Rule-based analysis can miss or misclassify items. Masking covers e-mail addresses, IBANs, the tax numbers listed in [docs/tax-ids.md](docs/tax-ids.md) and common phone formats; names and addresses are not masked: review text before sharing.
